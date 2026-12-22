@@ -1,0 +1,185 @@
+{
+  "version": "1.0-academica",
+  "estadoValidacion": "PENDIENTE DE VALIDACIÓN POR UN MÉDICO VETERINARIO",
+  "nota": "Reglas iniciales de orientación diseñadas para la propuesta académica de CuidaPata (UNA Puno). No reemplazan el criterio profesional veterinario ni recomiendan medicamentos.",
+  "reglas": [
+    {
+      "id": "R1",
+      "nivel": "IR YA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Herida profunda"],
+        "sangrado": true
+      },
+      "descripcion": "Herida profunda con sangrado abundante o continuo.",
+      "explicacion": "Una herida profunda que sangra de forma abundante puede comprometer tejidos internos o causar pérdida importante de sangre.",
+      "orientacion": "Acude de emergencia a una clínica veterinaria. Si es posible, aplica presión suave con una gasa limpia mientras trasladas a tu mascota sin darle medicamentos."
+    },
+    {
+      "id": "R2",
+      "nivel": "IR YA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Herida profunda"],
+        "decaidoONoCome": true
+      },
+      "descripcion": "Herida profunda con decaimiento o pérdida de apetito.",
+      "explicacion": "La combinación de una herida profunda con decaimiento o falta de apetito sugiere dolor intenso o compromiso general.",
+      "orientacion": "Traslada a tu mascota de inmediato a un centro veterinario de atención urgente."
+    },
+    {
+      "id": "R3",
+      "nivel": "IR YA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "sangrado": true,
+        "decaidoONoCome": true
+      },
+      "descripcion": "Sangrado abundante acompañado de decaimiento o falta de apetito.",
+      "explicacion": "El sangrado activo sumado a decaimiento es una señal de alarma prioritaria, independientemente de la apariencia superficial.",
+      "orientacion": "Busca atención veterinaria de emergencia de inmediato."
+    },
+    {
+      "id": "R4",
+      "nivel": "IR YA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Quemadura"],
+        "decaidoONoCome": true
+      },
+      "descripcion": "Quemadura con decaimiento o falta de apetito.",
+      "explicacion": "Las quemaduras acompañadas de decaimiento pueden implicar dolor agudo, deshidratación o afectación sistémica.",
+      "orientacion": "Acude de emergencia al veterinario. No apliques cremas, aceites ni remedios caseros sobre la quemadura."
+    },
+    {
+      "id": "R5",
+      "nivel": "IR YA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Mordedura"],
+        "sangrado": true
+      },
+      "descripcion": "Mordedura con sangrado abundante.",
+      "explicacion": "Las mordeduras suelen causar daño por debajo de la piel y, si sangran mucho, requieren control veterinario urgente.",
+      "orientacion": "Acude de inmediato al veterinario."
+    },
+    {
+      "id": "R6",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Mordedura"],
+        "hinchazonOPus": true,
+        "masDeUnDia": true
+      },
+      "descripcion": "Mordedura de más de un día con hinchazón o pus.",
+      "explicacion": "Una mordedura con más de 24 horas que presenta hinchazón o pus sugiere un proceso infeccioso en evolución.",
+      "orientacion": "Agenda atención veterinaria pronto (hoy mismo). Si notas fiebre, sangrado nuevo o decaimiento, no retrases la atención y acude de emergencia."
+    },
+    {
+      "id": "R7",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Herida profunda"]
+      },
+      "descripcion": "Herida profunda sin señales inmediatas de sangrado ni decaimiento.",
+      "explicacion": "Aunque no sangre abundantemente en este momento, una herida profunda requiere evaluación profesional para valorar limpieza o sutura.",
+      "orientacion": "Lleva a tu mascota pronto al veterinario para evitar infecciones o complicaciones."
+    },
+    {
+      "id": "R8",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Posible infección"]
+      },
+      "descripcion": "Lesión clasificada visualmente como posible infección.",
+      "explicacion": "Los signos compatibles con infección requieren valoración veterinaria para determinar el manejo adecuado.",
+      "orientacion": "Acude pronto al veterinario. No administres antibióticos ni pomadas sin receta veterinaria."
+    },
+    {
+      "id": "R9",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Quemadura"]
+      },
+      "descripcion": "Quemadura sin signos actuales de decaimiento.",
+      "explicacion": "Las quemaduras en mascotas son propensas a infectarse y requieren evaluación veterinaria oportuna.",
+      "orientacion": "Acude pronto al veterinario y evita que la mascota se lama la zona."
+    },
+    {
+      "id": "R10",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Mordedura"]
+      },
+      "descripcion": "Mordedura (requiere revisión aunque no se vean signos de alarma).",
+      "explicacion": "Las mordeduras suelen dejar bolsas internas difíciles de ver en una fotografía y tienen alto riesgo de infectarse.",
+      "orientacion": "Se recomienda evaluación veterinaria pronta para revisar la profundidad real."
+    },
+    {
+      "id": "R11",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "sangrado": true
+      },
+      "descripcion": "Sangrado abundante sin decaimiento.",
+      "explicacion": "Un sangrado continuo necesita revisión veterinaria pronta para confirmar que la herida cierre bien.",
+      "orientacion": "Acude pronto al veterinario; si el sangrado no se detiene, acude de emergencia."
+    },
+    {
+      "id": "R12",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "hinchazonOPus": true
+      },
+      "descripcion": "Presencia de hinchazón marcada, mal olor o pus.",
+      "explicacion": "La hinchazón o el pus indican inflamación o posible infección que debe revisar un profesional.",
+      "orientacion": "Acude pronto al veterinario y no intentes drenar la zona por cuenta propia."
+    },
+    {
+      "id": "R13",
+      "nivel": "IR PRONTO",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "decaidoONoCome": true
+      },
+      "descripcion": "Animal decaído o sin apetito ante una herida aparentemente leve.",
+      "explicacion": "Por seguridad del animal, el decaimiento o la falta de apetito elevan el nivel de urgencia aunque la lesión en la foto parezca menor.",
+      "orientacion": "Acude pronto al veterinario para descartar dolor oculto, fiebre u otra complicación."
+    },
+    {
+      "id": "R14",
+      "nivel": "CUIDAR EN CASA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Rasguño"],
+        "sangrado": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "descripcion": "Rasguño superficial sin sangrado abundante, sin decaimiento y sin hinchazón o pus.",
+      "explicacion": "La lesión parece superficial y tu mascota no presenta señales de alarma en las respuestas.",
+      "orientacion": "Observa a tu mascota durante las próximas 24 a 48 horas y evita que se lama en exceso. No apliques medicamentos ni remedios caseros sin respaldo veterinario. Acude al veterinario si aparece sangrado, hinchazón, pus, mal olor, dolor o decaimiento."
+    },
+    {
+      "id": "R15",
+      "nivel": "CUIDAR EN CASA",
+      "estadoValidacion": "PENDIENTE DE VALIDACIÓN VETERINARIA",
+      "condiciones": {
+        "tipoHerida": ["Corte"],
+        "sangrado": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "descripcion": "Corte menor sin sangrado abundante, sin decaimiento y sin signos de infección.",
+      "explicacion": "No se detectaron señales de alarma inmediatas para este corte leve.",
+      "orientacion": "Mantén vigilancia cercana durante las próximas 24 horas y evita que la mascota se lama la zona. No uses pomadas ni fármacos sin indicación veterinaria. Si la herida se abre, sangra o muestra hinchazón/pus, acude al veterinario."
+    }
+  ]
+}

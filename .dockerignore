@@ -1,0 +1,21 @@
+# Lista cerrada: solo entra en la imagen lo que se enumera con "!"
+*
+!backend
+!css
+!js
+!pages
+!iconos
+!data
+!index.html
+!offline.html
+!manifest.json
+!sw.js
+
+**/node_modules
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+backend/datos
+backend/uploads
+data/uploads

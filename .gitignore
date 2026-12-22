@@ -1,0 +1,42 @@
+# Node / dependencias
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Secretos (NO subir)
+.env
+.env.local
+.env.*.local
+
+# Datos de usuarios (NO subir)
+backend/datos/
+backend/uploads/
+uploads/
+*.db
+*.db-*
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs y temporales
+*.log
+tmp/
+temp/
+
+# Cobertura / builds
+coverage/
+dist/
+build/
+.env
+backend/.env
+backend/datos/
+backend/uploads/
+node_modules/
+# No subir dataset de entrenamiento ni modelos
+dataset/
+entrenamiento/
+models/

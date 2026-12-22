@@ -1,0 +1,195 @@
+/* ============================================================================
+   CuidaPata — Estilos del Asistente IA (chat.css)
+   ============================================================================ */
+
+.chat-ventana {
+  border: 2px solid var(--cp-border-color, #dee2e6);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.chat-contenedor {
+  height: 60vh;
+  min-height: 350px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: linear-gradient(180deg, #fafbfc 0%, #fff 100%);
+}
+
+.chat-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.chat-burbuja {
+  max-width: 85%;
+  animation: chatEntrada 0.25s ease-out;
+}
+
+@keyframes chatEntrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-burbuja-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.chat-avatar {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.chat-nombre {
+  font-weight: 600;
+}
+
+.chat-usuario {
+  align-self: flex-end;
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+  background: var(--cp-primary, #0d6efd);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.chat-usuario .chat-burbuja-header {
+  color: rgba(255, 255, 255, 0.9);
+  justify-content: flex-end;
+}
+
+.chat-usuario .chat-nombre::after {
+  content: " (tú)";
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.chat-asistente {
+  align-self: flex-start;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+  background: #f1f3f5;
+  color: #212529;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e9ecef;
+}
+
+.chat-burbuja-texto {
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.chat-burbuja-texto strong {
+  font-weight: 600;
+}
+
+/* Indicador de escritura */
+.chat-indicador {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: #6c757d;
+  font-size: 0.85rem;
+  align-self: flex-start;
+}
+
+.chat-typing {
+  display: flex;
+  gap: 3px;
+}
+
+.chat-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cp-primary, #0d6efd);
+  opacity: 0.4;
+  animation: typingRebote 1.2s infinite ease-in-out;
+}
+
+.chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingRebote {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.4; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Formulario */
+.chat-formulario .input-group {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.chat-formulario .form-control {
+  border: 2px solid #e9ecef;
+  border-right: none;
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-formulario .form-control:focus {
+  border-color: var(--cp-primary, #0d6efd);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+.chat-formulario .btn {
+  border: 2px solid var(--cp-primary, #0d6efd);
+  border-left: none;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.chat-formulario .btn:hover:not(:disabled) {
+  background: var(--cp-primary-hover, #0b5ed7);
+}
+
+.chat-formulario .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Accesos rápidos */
+.chat-acceso-rapido {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.chat-acceso-rapido:hover {
+  background: var(--cp-primary, #0d6efd);
+  border-color: var(--cp-primary, #0d6efd);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .chat-burbuja { max-width: 92%; }
+  .chat-contenedor { height: 55vh; min-height: 300px; padding: 1rem; }
+  .chat-formulario .form-control { padding: 0.75rem 1rem; }
+  .chat-formulario .btn { padding: 0 1rem; }
+}
+

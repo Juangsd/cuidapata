@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Producción: URL HTTPS del backend desplegado -->
+  <meta name="cuidapata-backend" content="">
+  <title>Privacidad — CuidaPata</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="../iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="../iconos/icono-192.png">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark cp-navbar sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> CuidaPata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="analizar.html"><i class="bi bi-camera" aria-hidden="true"></i> Analizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="veterinarias.html"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clínicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial.html"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a></li>
+          <li class="nav-item" id="nav-sesion"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4" style="max-width: 780px;">
+    <div class="cp-card p-4">
+      <h1 class="h2 fw-bold mb-3">Privacidad</h1>
+      <h2 class="h5 fw-bold">Fotos de heridas</h2>
+      <p>Solo si marcas la casilla de aceptación, la foto se reduce, se le quitan los metadatos (como la ubicación) y pasa por nuestro servidor hacia Google Gemini, un servicio de IA externo, junto con la especie y la zona del cuerpo que indiques. CuidaPata no guarda la foto de la herida. Google la trata según sus propias condiciones y, si este sitio usa su plan gratuito, puede emplearla para mejorar sus productos y revisarla con personas. Evita que salgan personas, direcciones u otros datos personales.</p>
+      <h2 class="h5 fw-bold">Chat</h2>
+      <p>Tus mensajes, el resultado del análisis y las clínicas cercanas, junto con la zona de referencia que hayas elegido, pasan por nuestro servidor hacia el proveedor del modelo de lenguaje. Tus coordenadas exactas no se envían. No escribas datos personales en el chat.</p>
+      <h2 class="h5 fw-bold">Cuenta e historial</h2>
+      <p>Si creas una cuenta guardamos tu nombre, tu correo, la contraseña cifrada de forma irreversible, los datos y la foto de perfil de tus mascotas, y las consultas que decidas guardar. Pueden verlos tú, los veterinarios vinculados a la mascota y los administradores. Los veterinarios ven tu nombre, no tu correo.</p>
+      <p>Al eliminar una mascota se borran también su foto y sus consultas. Puedes eliminar tu cuenta desde <a href="historial.html">Historial</a>: se borran al momento tus datos, tus mascotas, sus fotos y sus consultas. Si eres veterinario, las consultas que registraste o validaste en mascotas de otras personas siguen en su historial, sin ningún dato que te identifique.</p>
+      <h2 class="h5 fw-bold">Cookies y servicios externos</h2>
+      <p class="mb-0">Usamos una sola cookie, necesaria para mantener la sesión, que caduca a los 7 días. Las librerías y los mapas se descargan de servicios externos, que reciben tu dirección IP.</p>
+    </div>
+  </main>
+
+  <footer class="cp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Orientación asistida por IA; no sustituye a un veterinario.</p>
+      <p class="mb-0 small">CuidaPata — Proyecto Universitario de Inteligencia Artificial (UNA Puno) · <a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/servicio_ia.js"></script>
+  <script src="../js/comun.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "version": "1.0-academica",
+  "estadoDatos": "REGISTROS DEMOSTRATIVOS — Reemplazar con datos reales verificados de clínicas veterinarias de Puno.",
+  "zonasReferencia": [
+    {
+      "id": "centro",
+      "nombre": "Centro / Plaza de Armas de Puno (Referencia demostrativa)",
+      "latitud": -15.8402,
+      "longitud": -70.0219
+    },
+    {
+      "id": "una-puno",
+      "nombre": "Ciudad Universitaria UNA Puno (Referencia demostrativa)",
+      "latitud": -15.8245,
+      "longitud": -70.0165
+    },
+    {
+      "id": "bellavista",
+      "nombre": "Barrio Bellavista, Puno (Referencia demostrativa)",
+      "latitud": -15.8345,
+      "longitud": -70.0275
+    },
+    {
+      "id": "salcedo",
+      "nombre": "Salcedo, Puno (Referencia demostrativa)",
+      "latitud": -15.8690,
+      "longitud": -70.0095
+    },
+    {
+      "id": "alto-puno",
+      "nombre": "Alto Puno (Referencia demostrativa)",
+      "latitud": -15.8150,
+      "longitud": -70.0360
+    }
+  ],
+  "veterinarias": [
+    {
+      "id": "V1",
+      "nombre": "Clínica Veterinaria Centro (DEMOSTRATIVO)",
+      "direccion": "Jr. Lima 250, Cercado, Puno (Dato demostrativo)",
+      "latitud": -15.8408,
+      "longitud": -70.0225,
+      "telefono": "No disponible (reemplazar)",
+      "horario": "Horario por verificar",
+      "esDemostrativo": true
+    },
+    {
+      "id": "V2",
+      "nombre": "Veterinaria Bellavista (DEMOSTRATIVO)",
+      "direccion": "Av. El Sol 480, Bellavista, Puno (Dato demostrativo)",
+      "latitud": -15.8342,
+      "longitud": -70.0280,
+      "telefono": "No disponible (reemplazar)",
+      "horario": "Horario por verificar",
+      "esDemostrativo": true
+    },
+    {
+      "id": "V3",
+      "nombre": "Consultorio Mascotas del Altiplano (DEMOSTRATIVO)",
+      "direccion": "Av. La Torre 610, Puno (Dato demostrativo)",
+      "latitud": -15.8365,
+      "longitud": -70.0178,
+      "telefono": "No disponible (reemplazar)",
+      "horario": "Horario por verificar",
+      "esDemostrativo": true
+    },
+    {
+      "id": "V4",
+      "nombre": "Hospital Veterinario Salcedo (DEMOSTRATIVO)",
+      "direccion": "Av. Estudiante 310, Salcedo, Puno (Dato demostrativo)",
+      "latitud": -15.8685,
+      "longitud": -70.0102,
+      "telefono": "No disponible (reemplazar)",
+      "horario": "Horario por verificar",
+      "esDemostrativo": true
+    },
+    {
+      "id": "V5",
+      "nombre": "Veterinaria Alto Puno (DEMOSTRATIVO)",
+      "direccion": "Av. Panamericana Norte km 3, Alto Puno (Dato demostrativo)",
+      "latitud": -15.8165,
+      "longitud": -70.0348,
+      "telefono": "No disponible (reemplazar)",
+      "horario": "Horario por verificar",
+      "esDemostrativo": true
+    }
+  ]
+}

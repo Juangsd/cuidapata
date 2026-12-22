@@ -1,0 +1,207 @@
+{
+  "version": "1.0-academica",
+  "descripcion": "Casos de prueba obligatorios definidos en la propuesta de CuidaPata (Etapa 7). No inventan predicciones de red neuronal; prueban el flujo completo con entradas controladas.",
+  "nota": "Los tests del Módulo 1 (Red Neuronal) usan el modo demostrativo controlado. Los tests del Módulo 2 (Sistema Experto) evalúan reglas directamente sin depender de la red.",
+  "casosPrueba": [
+    {
+      "id": "CP1",
+      "nombre": "Rasguño superficial sin alarma",
+      "modulo": "flujo_completo",
+      "descripcion": "Fotografía de un rasguño superficial, el animal no sangra y está activo.",
+      "entradaModulo1": {
+        "claseDemo": "Rasguño",
+        "confianzaDemo": 0.85
+      },
+      "respuestasPropietario": {
+        "sangrado": false,
+        "masDeUnDia": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "salidaEsperada": {
+        "modulo1": {
+          "confiable": true,
+          "clase": "Rasguño"
+        },
+        "experto": {
+          "nivelUrgencia": "CUIDAR EN CASA",
+          "requiereVeterinaria": false
+        }
+      }
+    },
+    {
+      "id": "CP2",
+      "nombre": "Herida profunda con sangrado y decaimiento",
+      "modulo": "flujo_completo",
+      "descripcion": "Fotografía de una herida profunda que sangra y el animal está decaído.",
+      "entradaModulo1": {
+        "claseDemo": "Herida profunda",
+        "confianzaDemo": 0.88
+      },
+      "respuestasPropietario": {
+        "sangrado": true,
+        "masDeUnDia": false,
+        "decaidoONoCome": true,
+        "hinchazonOPus": false
+      },
+      "salidaEsperada": {
+        "modulo1": {
+          "confiable": true,
+          "clase": "Herida profunda"
+        },
+        "experto": {
+          "nivelUrgencia": "IR YA",
+          "requiereVeterinaria": true
+        }
+      }
+    },
+    {
+      "id": "CP3",
+      "nombre": "Mordedura con hinchazón y pus de hace dos días",
+      "modulo": "flujo_completo",
+      "descripcion": "Fotografía de una mordedura con hinchazón y pus de hace dos días.",
+      "entradaModulo1": {
+        "claseDemo": "Mordedura",
+        "confianzaDemo": 0.82
+      },
+      "respuestasPropietario": {
+        "sangrado": false,
+        "masDeUnDia": true,
+        "decaidoONoCome": false,
+        "hinchazonOPus": true
+      },
+      "salidaEsperada": {
+        "modulo1": {
+          "confiable": true,
+          "clase": "Mordedura"
+        },
+        "experto": {
+          "nivelUrgencia": "IR PRONTO",
+          "requiereVeterinaria": true
+        }
+      }
+    },
+    {
+      "id": "CP4",
+      "nombre": "Fotografía borrosa o inválida",
+      "modulo": "modulo1_rechazo",
+      "descripcion": "Fotografía borrosa o que no muestra una herida.",
+      "entradaModulo1": {
+        "esSimulacionRechazo": true,
+        "motivoRechazo": "La fotografía parece borrosa o sin enfoque claro. Toma otra foto más cerca y sin mover el celular."
+      },
+      "salidaEsperada": {
+        "modulo1": {
+          "confiable": false,
+          "requiereOtraFoto": true
+        }
+      }
+    },
+    {
+      "id": "CP5",
+      "nombre": "Herida leve con decaimiento oculto",
+      "modulo": "flujo_completo",
+      "descripcion": "Fotografía de una herida aparentemente leve (rasguño), pero el propietario indica que el animal no come y está decaído.",
+      "entradaModulo1": {
+        "claseDemo": "Rasguño",
+        "confianzaDemo": 0.80
+      },
+      "respuestasPropietario": {
+        "sangrado": false,
+        "masDeUnDia": false,
+        "decaidoONoCome": true,
+        "hinchazonOPus": false
+      },
+      "salidaEsperada": {
+        "modulo1": {
+          "confiable": true,
+          "clase": "Rasguño"
+        },
+        "experto": {
+          "nivelUrgencia": "IR PRONTO",
+          "requiereVeterinaria": true
+        }
+      }
+    }
+  ],
+  "testsExpertosDirectos": [
+    {
+      "id": "EXP1",
+      "nombre": "Regla R14 - Rasguño superficial sin alarma → CUIDAR EN CASA",
+      "hechos": {
+        "tipoHerida": "Rasguño",
+        "sangrado": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "CUIDAR EN CASA" }
+    },
+    {
+      "id": "EXP2",
+      "nombre": "Regla R1/R2/R3 - Herida profunda + sangrado + decaimiento → IR YA",
+      "hechos": {
+        "tipoHerida": "Herida profunda",
+        "sangrado": true,
+        "decaidoONoCome": true,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "IR YA" }
+    },
+    {
+      "id": "EXP3",
+      "nombre": "Regla R6 - Mordedura >1 día + hinchazón/pus → IR PRONTO",
+      "hechos": {
+        "tipoHerida": "Mordedura",
+        "sangrado": false,
+        "masDeUnDia": true,
+        "decaidoONoCome": false,
+        "hinchazonOPus": true
+      },
+      "esperado": { "nivelUrgencia": "IR PRONTO" }
+    },
+    {
+      "id": "EXP4",
+      "nombre": "Regla R13 - Rasguño + decaimiento → IR PRONTO (seguridad)",
+      "hechos": {
+        "tipoHerida": "Rasguño",
+        "sangrado": false,
+        "decaidoONoCome": true,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "IR PRONTO" }
+    },
+    {
+      "id": "EXP5",
+      "nombre": "Regla R15 - Corte menor sin alarma → CUIDAR EN CASA",
+      "hechos": {
+        "tipoHerida": "Corte",
+        "sangrado": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "CUIDAR EN CASA" }
+    },
+    {
+      "id": "EXP6",
+      "nombre": "Regla R7 - Herida profunda sin otras señales → IR PRONTO",
+      "hechos": {
+        "tipoHerida": "Herida profunda",
+        "sangrado": false,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "IR PRONTO" }
+    },
+    {
+      "id": "EXP7",
+      "nombre": "Regla R11 - Solo sangrado → IR PRONTO",
+      "hechos": {
+        "tipoHerida": "Corte",
+        "sangrado": true,
+        "decaidoONoCome": false,
+        "hinchazonOPus": false
+      },
+      "esperado": { "nivelUrgencia": "IR PRONTO" }
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+/* ============================================================================
+   CuidaPata — Estilos principales (Etapa 2: Interfaz web)
+   Paleta orientada al cuidado animal: azules, verdes y blancos,
+   con botones grandes para celular y alto contraste.
+   ============================================================================ */
+
+:root {
+  --cp-azul: #0d6efd;
+  --cp-azul-oscuro: #084298;
+  --cp-verde: #198754;
+  --cp-verde-azulado: #0f766e;
+  --cp-verde-suave: #e8f5f1;
+  --cp-azul-suave: #eef5ff;
+  --cp-fondo: #f5f9fa;
+  --cp-blanco: #ffffff;
+  --cp-texto: #1b2a2f;
+  --cp-texto-suave: #52666d;
+  --cp-borde: #d5e2e6;
+  --cp-primary: var(--cp-verde-azulado);
+  --cp-primary-hover: #0b5c56;
+}
+
+/* Bootstrap con el color de la marca: enlaces, campos, casillas y botones "primary" */
+body {
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-link-hover-color-rgb: 11, 92, 86;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cp-primary);
+  --bs-btn-border-color: var(--cp-primary);
+  --bs-btn-hover-bg: var(--cp-primary-hover);
+  --bs-btn-hover-border-color: var(--cp-primary-hover);
+  --bs-btn-active-bg: var(--cp-primary-hover);
+  --bs-btn-active-border-color: var(--cp-primary-hover);
+  --bs-btn-disabled-bg: var(--cp-primary);
+  --bs-btn-disabled-border-color: var(--cp-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cp-primary);
+  --bs-btn-border-color: var(--cp-primary);
+  --bs-btn-hover-bg: var(--cp-primary);
+  --bs-btn-hover-border-color: var(--cp-primary);
+  --bs-btn-active-bg: var(--cp-primary);
+  --bs-btn-active-border-color: var(--cp-primary);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--cp-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: var(--cp-primary);
+  border-color: var(--cp-primary);
+}
+
+/* Las etiquetas largas pasan de línea en vez de salirse de la tarjeta */
+.badge {
+  white-space: normal;
+  text-align: left;
+}
+
+/* Nota secundaria: visible, pero sin competir con el resultado */
+.cp-nota {
+  background-color: #eef2f3;
+  border: 1px solid var(--cp-borde);
+  color: #3f5259;
+  font-weight: 600;
+}
+
+/* Base legible en celulares y computadoras */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--cp-fondo);
+  color: var(--cp-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Barra de navegación superior */
+.cp-navbar {
+  background: linear-gradient(90deg, var(--cp-verde-azulado), var(--cp-azul-oscuro));
+}
+
+.cp-navbar .navbar-brand {
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.2px;
+}
+
+.cp-navbar .nav-link {
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
+.cp-navbar .nav-link.active,
+.cp-navbar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Portada principal */
+.cp-hero {
+  background: linear-gradient(135deg, var(--cp-verde-suave) 0%, var(--cp-azul-suave) 100%);
+  border: 1px solid var(--cp-borde);
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem;
+}
+
+/* Tarjetas generales */
+.cp-card {
+  background-color: var(--cp-blanco);
+  border: 1px solid var(--cp-borde);
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
+}
+
+/* Botones grandes y fáciles de tocar en pantalla táctil */
+.cp-btn-grande {
+  min-height: 54px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.btn-cp-primario {
+  background-color: var(--cp-verde-azulado);
+  border-color: var(--cp-verde-azulado);
+  color: #ffffff;
+}
+
+.btn-cp-primario:hover,
+.btn-cp-primario:focus {
+  background-color: #0b5c56;
+  border-color: #0b5c56;
+  color: #ffffff;
+}
+
+.btn-cp-secundario {
+  background-color: #ffffff;
+  border: 2px solid var(--cp-azul-oscuro);
+  color: var(--cp-azul-oscuro);
+}
+
+.btn-cp-secundario:hover,
+.btn-cp-secundario:focus,
+.btn-cp-secundario:active {
+  background-color: var(--cp-azul-suave);
+  border-color: var(--cp-azul-oscuro);
+  color: var(--cp-azul-oscuro);
+}
+
+/* Zona punteada para cargar o tomar fotografía */
+.cp-zona-foto {
+  border: 2px dashed var(--cp-verde-azulado);
+  border-radius: 1rem;
+  background-color: var(--cp-verde-suave);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.cp-vista-previa {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cp-borde);
+  background-color: #ffffff;
+}
+
+/* Preguntas de evaluación con opciones táctiles grandes */
+.cp-pregunta-item {
+  border: 1px solid var(--cp-borde);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  background-color: #fbfdfd;
+}
+
+.cp-opcion-radio {
+  min-height: 48px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resultado: nivel de urgencia, luego condición y porcentaje, y al final las notas */
+.cp-urgencia {
+  overflow: hidden;
+}
+
+.cp-urgencia-nivel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: #e5ecee;
+}
+
+.cp-urgencia-nivel > .bi {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.cp-urgencia-nivel h2 {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+.cp-urgencia-casa .cp-urgencia-nivel {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.cp-urgencia-pronto .cp-urgencia-nivel {
+  background-color: #fbbf24;
+  color: #451a03;
+}
+
+.cp-urgencia-ya .cp-urgencia-nivel {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+.cp-urgencia-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  padding: 1.25rem 1.5rem 0;
+}
+
+.cp-dato-etiqueta {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.cp-dato-valor {
+  font-size: 1.5rem;
+}
+
+.cp-urgencia-notas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+/* El texto de validación llega en mayúsculas desde el sistema experto */
+#badge-validacion-reglas {
+  text-transform: lowercase;
+}
+
+#badge-validacion-reglas::first-letter {
+  text-transform: uppercase;
+}
+
+#aviso-sin-resultado:not(.d-none) ~ .cp-con-resultado {
+  display: none !important;
+}
+
+/* Consultas del historial: la franja repite el color de la urgencia */
+.cp-consulta {
+  border: 1px solid var(--cp-borde);
+  border-left: 6px solid #6c757d;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.cp-consulta-casa { border-left-color: var(--cp-verde); }
+.cp-consulta-pronto { border-left-color: #ffc107; }
+.cp-consulta-ya { border-left-color: #dc3545; }
+
+/* Tarjetas visuales de urgencia */
+.cp-urgencia-casa {
+  background-color: #dcfce7;
+  border: 2px solid #15803d;
+  color: #14532d;
+}
+
+.cp-urgencia-pronto {
+  background-color: #fef3c7;
+  border: 2px solid #b45309;
+  color: #78350f;
+}
+
+.cp-urgencia-ya {
+  background-color: #fee2e2;
+  border: 2px solid #b91c1c;
+  color: #7f1d1d;
+}
+
+/* Contenedor del mapa en veterinarias.html */
+.cp-mapa-contenedor {
+  width: 100%;
+  min-height: 280px;
+  border-radius: 1rem;
+  border: 1px solid var(--cp-borde);
+  background-color: var(--cp-azul-suave);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem;
+}
+
+/* Aviso médico legal obligatorio */
+.cp-aviso-legal {
+  background-color: #e6f4f1;
+  border-left: 3px solid var(--cp-verde-azulado);
+  color: var(--cp-texto);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.cp-footer {
+  background-color: var(--cp-blanco);
+  border-top: 1px solid var(--cp-borde);
+  color: var(--cp-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Foco visible accesible */
+:focus-visible {
+  outline: 3px solid var(--cp-azul);
+  outline-offset: 2px;
+}
+
+/* Mismo icono en todos los avisos de estado que solo contienen texto (js/app.js, js/pruebas.js) */
+.alert[role="status"]:not(:has(> *))::before {
+  content: "\f431";
+  font-family: "bootstrap-icons";
+  margin-right: 0.5rem;
+  vertical-align: -0.125em;
+}
+
+.alert-success[role="status"]:not(:has(> *))::before { content: "\f26b"; }
+.alert-warning[role="status"]:not(:has(> *))::before,
+.alert-danger[role="status"]:not(:has(> *))::before { content: "\f33b"; }
+
+.alert.cp-cargando[role="status"]:not(:has(> *))::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 0.15em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+/* Estados de carga y vacío (js/comun.js) */
+.cp-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--cp-texto-suave);
+}
+
+.cp-estado > .bi {
+  font-size: 2rem;
+}
+
+.cp-estado p {
+  margin: 0;
+}
+
+.cp-icono-seccion {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--cp-verde-azulado);
+}
+
+.cp-foto-mascota {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cp-verde-suave);
+  color: var(--cp-verde-azulado);
+}
+
+.list-group-item.active {
+  background-color: var(--cp-verde-azulado);
+  border-color: var(--cp-verde-azulado);
+}
+
+.cp-texto-libre {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+  .cp-card.p-4 { padding: 1.1rem !important; }
+  .cp-hero { padding: 1.5rem 1.1rem; }
+  .cp-urgencia-nivel { padding: 1.1rem; }
+  .cp-urgencia-nivel > .bi { font-size: 2.25rem; }
+  .cp-urgencia-datos { padding: 1rem 1.1rem 0; }
+  .cp-urgencia-notas { padding: 1rem 1.1rem; }
+}

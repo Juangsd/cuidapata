@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Producción: URL HTTPS del backend desplegado -->
+  <meta name="cuidapata-backend" content="">
+  <title>Analizar herida — CuidaPata</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="../iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="../iconos/icono-192.png">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark cp-navbar sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> CuidaPata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="analizar.html"><i class="bi bi-camera" aria-hidden="true"></i> Analizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="veterinarias.html"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clínicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial.html"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a></li>
+          <li class="nav-item" id="nav-sesion"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4" style="max-width: 780px;">
+    <div class="cp-aviso-legal mb-4" role="note">
+      <i class="bi bi-info-circle" aria-hidden="true"></i> CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
+    </div>
+
+    <div id="aviso-offline" class="alert alert-secondary d-none mb-3" role="status">
+      <i class="bi bi-wifi-off" aria-hidden="true"></i> <strong>Modo sin conexión:</strong> se necesita Internet para analizar la foto y cargar las reglas. Si tu mascota presenta signos de alarma, acude al veterinario.
+    </div>
+
+    <h1 class="h2 fw-bold mb-3">Analizar herida y evaluación rápida</h1>
+
+    <!-- Selector de mascota con sesión, o aviso de modo invitado (js/comun.js) -->
+    <div id="bloque-mascota" class="mb-4"></div>
+
+    <!-- Paso 1: Cargar o tomar fotografía (Módulo 1: análisis con IA) -->
+    <section class="cp-card p-4 mb-4">
+      <h2 class="h4 fw-bold mb-2">1. Fotografía de la herida</h2>
+      <p class="text-muted mb-3">
+        Toma una fotografía enfocada y con buena iluminación, o selecciónala desde tu galería.
+      </p>
+
+      <input type="file" id="input-camara" accept="image/*" capture="environment" class="d-none">
+      <input type="file" id="input-galeria" accept="image/*" class="d-none">
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+          <label for="select-especie" class="form-label fw-semibold">Especie (opcional)</label>
+          <select id="select-especie" class="form-select">
+            <option value="">No indicar</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="otro">Otra</option>
+          </select>
+        </div>
+        <div class="col-sm-6">
+          <label for="select-zona-cuerpo" class="form-label fw-semibold">Zona de la herida (opcional)</label>
+          <select id="select-zona-cuerpo" class="form-select">
+            <option value="">No indicar</option>
+            <option value="cabeza">Cabeza</option>
+            <option value="ojos">Ojos</option>
+            <option value="oídos">Oídos</option>
+            <option value="boca">Boca</option>
+            <option value="cuello">Cuello</option>
+            <option value="lomo">Lomo</option>
+            <option value="pecho o abdomen">Pecho o abdomen</option>
+            <option value="patas">Patas</option>
+            <option value="cola">Cola</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bloque-consentimiento" class="alert alert-info">
+        <div class="form-check mb-0">
+          <input type="checkbox" id="chk-consentimiento" class="form-check-input">
+          <label for="chk-consentimiento" class="form-check-label">
+            Acepto que <strong>la foto se envía a un servicio de IA externo</strong> (Google Gemini) para analizarla. CuidaPata no la guarda. Evita que salgan personas o datos personales. <a href="privacidad.html" class="alert-link">Más información</a>
+          </label>
+        </div>
+      </div>
+
+      <div id="bloque-subida-foto" class="cp-zona-foto">
+        <p class="fw-semibold mb-3">Selecciona cómo deseas cargar la imagen:</p>
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+          <button type="button" id="btn-tomar-foto" class="btn btn-cp-primario cp-btn-grande">
+            <i class="bi bi-camera" aria-hidden="true"></i> Tomar foto con cámara
+          </button>
+          <button type="button" id="btn-elegir-galeria" class="btn btn-cp-secundario cp-btn-grande">
+            <i class="bi bi-images" aria-hidden="true"></i> Elegir de la galería
+          </button>
+          <button type="button" id="btn-usar-webcam" class="btn btn-outline-primary cp-btn-grande bg-white d-none">
+            <i class="bi bi-webcam" aria-hidden="true"></i> Usar webcam (computadora)
+          </button>
+        </div>
+        <p class="small text-muted mt-2 mb-0">
+          En el celular, “Tomar foto con cámara” abre la cámara nativa del sistema (no se instala ninguna app).
+          En la computadora usa “Usar webcam”.
+        </p>
+      </div>
+
+      <!-- Captura en vivo desde webcam (computadora/laptop) -->
+      <div id="bloque-webcam" class="d-none text-center mt-3">
+        <p class="fw-semibold mb-2">Vista previa en vivo de tu webcam:</p>
+        <video id="video-webcam" class="cp-vista-previa mb-2" autoplay muted playsinline
+               style="max-width:100%; max-height:320px; border-radius:12px; background:#000;"></video>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+          <button type="button" id="btn-webcam-capturar" class="btn btn-success cp-btn-grande">
+            <i class="bi bi-record-circle" aria-hidden="true"></i> Capturar foto
+          </button>
+          <button type="button" id="btn-webcam-cancelar" class="btn btn-outline-secondary cp-btn-grande">
+            <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+          </button>
+        </div>
+      </div>
+
+      <div id="bloque-vista-previa" class="d-none text-center">
+        <img id="img-vista-previa" class="cp-vista-previa mb-3" alt="Vista previa de la herida cargada">
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+          <button type="button" id="btn-cambiar-foto" class="btn btn-outline-secondary cp-btn-grande">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Cambiar fotografía
+          </button>
+        </div>
+      </div>
+
+      <div id="aviso-modelo-activo" class="alert alert-success mt-3 mb-0 d-none">
+        <i class="bi bi-stars" aria-hidden="true"></i> <strong>Análisis con IA disponible.</strong> Al subir una fotografía se analizará automáticamente si aceptaste el envío. Puede equivocarse.
+      </div>
+
+      <!-- Panel demostrativo (analizar.html?demo=1): no envía la foto -->
+      <div id="panel-modo-demostrativo" class="alert alert-warning mt-3 mb-0 d-none">
+        <p class="fw-bold mb-1">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Versión demostrativa del clasificador (no analiza la herida real)
+        </p>
+        <p class="small mb-2">
+          Activaste el modo demostrativo (<code>?demo=1</code>). La foto no se envía y <strong>el resultado no se guarda en el historial</strong>. La clase y la confianza son las que elijas aquí:
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="select-clase-demo" class="form-label fw-semibold">Clase de herida (demo):</label>
+            <select id="select-clase-demo" class="form-select">
+              <option value="Rasguño">Rasguño</option>
+              <option value="Corte">Corte</option>
+              <option value="Herida profunda">Herida profunda</option>
+              <option value="Mordedura">Mordedura</option>
+              <option value="Quemadura">Quemadura</option>
+              <option value="Posible infección">Posible infección</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="rango-confianza-demo" class="form-label fw-semibold">
+              Confianza simulada: <span id="texto-confianza-demo">85 %</span>
+            </label>
+            <input type="range" id="rango-confianza-demo" class="form-range" min="0" max="100" value="85">
+          </div>
+        </div>
+      </div>
+
+      <div class="d-grid mt-3">
+        <button type="button" id="btn-analizar" class="btn btn-primary cp-btn-grande" disabled>
+            <i class="bi bi-search" aria-hidden="true"></i> Analizar fotografía
+        </button>
+      </div>
+
+      <div id="estado-analisis-foto" class="alert alert-secondary mt-3 mb-0" role="status">
+        Carga o toma una fotografía para iniciar el análisis.
+      </div>
+
+      <div id="resultado-red-neuronal" class="border rounded p-3 mt-3 d-none" aria-live="polite">
+        <p class="fs-5 mb-2"><span id="texto-valoracion-ia" class="badge"></span></p>
+        <h3 id="texto-clase-obtenida" class="h5 fw-bold mb-2"></h3>
+        <label class="small fw-semibold mb-1" for="barra-confianza">Indicador de confianza:</label>
+        <div class="progress mb-2" style="height: 22px;">
+          <div id="barra-confianza" class="progress-bar fw-bold" role="progressbar" style="width: 0%;"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0 %</div>
+        </div>
+        <p id="texto-recomendacion-ia" class="mb-2"></p>
+        <p id="texto-calidad-imagen" class="small text-muted mb-2"></p>
+        <span id="badge-modo-modelo" class="badge text-bg-warning">Modo demostrativo</span>
+      </div>
+    </section>
+
+    <!-- Paso 2: Evaluación con máximo 4 preguntas (Módulo 2: Sistema Experto) -->
+    <section class="cp-card p-4">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+        <h2 class="h4 fw-bold mb-0">2. Evaluación clínica básica (máximo 4 preguntas)</h2>
+        <span class="badge cp-nota">Reglas pendientes de validación veterinaria</span>
+      </div>
+      <p class="text-muted mb-3">
+        Primero analiza una fotografía válida en el paso 1 y luego responde estas 4 preguntas sobre tu mascota:
+      </p>
+
+      <div id="aviso-paso2-bloqueado" class="alert alert-info mb-3" role="status">
+        <i class="bi bi-lock" aria-hidden="true"></i> Completa el paso 1 con una fotografía válida (nítida y con confianza ≥ 60 %) para habilitar estas preguntas.
+      </div>
+
+      <form id="form-evaluacion">
+        <fieldset id="fieldset-evaluacion" disabled class="d-flex flex-column gap-3">
+        <!-- Pregunta 1 -->
+        <div class="cp-pregunta-item">
+          <p class="fw-bold mb-2">1. ¿La herida sangra de forma abundante o continua?</p>
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="sangrado" id="sangrado-si" value="si" required>
+              <label class="btn btn-outline-danger cp-opcion-radio w-100" for="sangrado-si">Sí</label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="sangrado" id="sangrado-no" value="no">
+              <label class="btn btn-outline-success cp-opcion-radio w-100" for="sangrado-no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="cp-pregunta-item">
+          <p class="fw-bold mb-2">2. ¿La herida ocurrió hace más de 24 horas (más de un día)?</p>
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="tiempo" id="tiempo-si" value="si" required>
+              <label class="btn btn-outline-primary cp-opcion-radio w-100" for="tiempo-si">Sí</label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="tiempo" id="tiempo-no" value="no">
+              <label class="btn btn-outline-primary cp-opcion-radio w-100" for="tiempo-no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="cp-pregunta-item">
+          <p class="fw-bold mb-2">3. ¿Tu mascota está decaída, muy quieta o no quiere comer?</p>
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="animo_apetito" id="animo-si" value="si" required>
+              <label class="btn btn-outline-danger cp-opcion-radio w-100" for="animo-si">Sí</label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="animo_apetito" id="animo-no" value="no">
+              <label class="btn btn-outline-success cp-opcion-radio w-100" for="animo-no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="cp-pregunta-item">
+          <p class="fw-bold mb-2">4. ¿Observas hinchazón marcada, mal olor o pus en la zona?</p>
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="infeccion" id="infeccion-si" value="si" required>
+              <label class="btn btn-outline-danger cp-opcion-radio w-100" for="infeccion-si">Sí</label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="infeccion" id="infeccion-no" value="no">
+              <label class="btn btn-outline-success cp-opcion-radio w-100" for="infeccion-no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2 mt-2">
+          <button type="submit" class="btn btn-cp-primario cp-btn-grande">
+            <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Evaluar nivel de urgencia
+          </button>
+        </div>
+        </fieldset>
+      </form>
+
+      <div id="estado-evaluacion" class="alert alert-info mt-3 mb-0 d-none" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="cp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Orientación asistida por IA; no sustituye a un veterinario.</p>
+      <p class="mb-0 small">CuidaPata — Proyecto Universitario de Inteligencia Artificial (UNA Puno) · <a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/calidad_imagen.js"></script>
+  <script src="../js/vision.js"></script>
+  <script src="../js/sistema_experto.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/servicio_ia.js"></script>
+  <script src="../js/comun.js"></script>
+</body>
+</html>

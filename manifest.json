@@ -1,0 +1,16 @@
+{
+  "name": "CuidaPata — Orientación ante heridas en mascotas",
+  "short_name": "CuidaPata",
+  "description": "Orientación asistida por IA ante heridas en mascotas. No sustituye a un veterinario.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f766e",
+  "background_color": "#f5f9fa",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

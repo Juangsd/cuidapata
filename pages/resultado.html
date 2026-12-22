@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Producción: URL HTTPS del backend desplegado -->
+  <meta name="cuidapata-backend" content="">
+  <title>Resultado — CuidaPata</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="../iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="../iconos/icono-192.png">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark cp-navbar sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> CuidaPata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="analizar.html"><i class="bi bi-camera" aria-hidden="true"></i> Analizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="veterinarias.html"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clínicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial.html"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a></li>
+          <li class="nav-item" id="nav-sesion"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4" style="max-width: 780px;">
+    <div id="aviso-offline" class="alert alert-secondary d-none mb-3" role="status">
+      <i class="bi bi-wifi-off" aria-hidden="true"></i> <strong>Modo sin conexión:</strong> el resultado ya calculado sigue visible, pero el directorio de clínicas, "Cómo llegar" y el mapa requieren Internet.
+    </div>
+
+    <h1 class="h2 fw-bold mb-3">Resultado de orientación</h1>
+
+    <!-- Estado vacío: aún no hay evaluación guardada en la sesión; oculta los bloques .cp-con-resultado -->
+    <div id="aviso-sin-resultado" class="cp-card cp-estado d-none mb-4">
+      <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
+      <p>Aún no has completado una evaluación. Carga una foto y responde las 4 preguntas.</p>
+      <a href="analizar.html" class="btn btn-cp-primario">Analizar herida</a>
+      <a href="veterinarias.html" class="btn btn-outline-secondary">Ver veterinarias cercanas</a>
+    </div>
+
+    <!-- Tarjeta de nivel de urgencia: primero el nivel, después condición y porcentaje -->
+    <section id="tarjeta-urgencia" class="cp-card cp-urgencia cp-con-resultado mb-4" aria-live="polite">
+      <div class="cp-urgencia-nivel">
+        <i id="icono-urgencia" class="bi bi-hourglass-split" aria-hidden="true"></i>
+        <div>
+          <p class="mb-0 small fw-semibold">Nivel de urgencia</p>
+          <h2 id="titulo-urgencia" class="fw-bold mb-0">Pendiente de evaluación</h2>
+        </div>
+      </div>
+      <div class="cp-urgencia-datos">
+        <p id="resumen-herida" class="mb-0"></p>
+        <p id="resumen-confianza" class="mb-0"></p>
+      </div>
+      <div class="cp-urgencia-notas">
+        <span id="badge-origen-clasificacion" class="badge cp-nota d-none"></span>
+        <span id="badge-validacion-reglas" class="badge cp-nota">Reglas pendientes de validación veterinaria</span>
+      </div>
+    </section>
+
+    <div id="aviso-urgencia-ia" class="alert alert-warning d-none mb-4" role="alert">
+      <strong>La IA que vio la foto la consideró más urgente que las reglas.</strong> Ante la duda, sigue la opción más prudente y acude al veterinario.
+    </div>
+
+    <div class="cp-aviso-legal mb-4" role="note">
+      <i class="bi bi-info-circle" aria-hidden="true"></i> CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
+    </div>
+
+    <!-- Tarjeta de explicación y reglas activadas -->
+    <section class="cp-card cp-con-resultado p-4 mb-4">
+      <h2 class="h4 fw-bold mb-2">¿Por qué se determinó este nivel?</h2>
+      <p id="texto-explicacion" class="mb-3">
+        Completa el paso de análisis y las 4 preguntas para ver la explicación del sistema experto.
+      </p>
+
+      <p class="small text-muted">
+        <strong>Qué manda:</strong> el nivel lo deciden las reglas, con el tipo de herida y tus respuestas. La urgencia que la IA ve en la foto nunca lo cambia; si es mayor, te avisamos arriba.
+      </p>
+
+      <div id="bloque-orientacion" class="alert alert-light border mb-3 d-none">
+        <h3 class="h6 fw-bold mb-1">Orientación recomendada</h3>
+        <p id="texto-orientacion" class="mb-0"></p>
+      </div>
+
+      <div class="border rounded p-3 bg-light">
+        <h3 class="h6 fw-bold mb-2">Reglas activadas (<code>data/reglas.json</code>)</h3>
+        <ul id="lista-reglas-activadas" class="mb-0 small">
+          <li class="text-muted">Todavía no se ha evaluado ninguna consulta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tarjeta integrada de veterinaria más cercana (solo visible si es IR PRONTO o IR YA) -->
+    <section id="seccion-veterinaria-resultado" class="cp-card p-4 mb-4 d-none" aria-live="polite">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-geo-alt" aria-hidden="true"></i> Veterinaria más cercana recomendada</h2>
+        <span class="badge text-bg-light border">Búsqueda Haversine</span>
+      </div>
+      <p id="estado-gps-resultado" class="small text-muted mb-3">
+        Calculando clínicas cercanas...
+      </p>
+
+      <div id="bloque-zona-resultado" class="mb-3 d-none">
+        <label for="select-zona-resultado" class="form-label fw-semibold small">
+          ¿En qué zona de Puno te encuentras?
+        </label>
+        <select id="select-zona-resultado" class="form-select"></select>
+      </div>
+
+      <div id="tarjeta-clinica-cercana"></div>
+    </section>
+
+    <!-- Selector de mascota con sesión, o aviso de modo invitado (js/comun.js) -->
+    <div id="bloque-mascota" class="mb-4"></div>
+
+    <!-- Solo visible con sesión, mascota elegida y algo que guardar (js/comun.js) -->
+    <div id="bloque-guardar" data-tipo="imagen" class="d-none mb-4">
+      <button type="button" id="btn-guardar-historial" class="btn btn-cp-primario cp-btn-grande w-100">
+        <i class="bi bi-bookmark-plus" aria-hidden="true"></i> Guardar en historial
+      </button>
+      <div id="estado-guardar" class="mt-2" role="status"></div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="cp-con-resultado d-grid gap-3 d-sm-flex">
+      <a id="btn-ir-veterinarias" href="veterinarias.html" class="btn btn-cp-primario cp-btn-grande flex-fill">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i> Buscar veterinaria más cercana
+      </a>
+      <a href="analizar.html" class="btn btn-outline-secondary cp-btn-grande flex-fill">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Nueva evaluación
+      </a>
+    </div>
+  </main>
+
+  <footer class="cp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Orientación asistida por IA; no sustituye a un veterinario.</p>
+      <p class="mb-0 small">CuidaPata — Proyecto Universitario de Inteligencia Artificial (UNA Puno) · <a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/sistema_experto.js"></script>
+  <script src="../js/geolocalizacion.js"></script>
+  <script src="../js/busqueda.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/servicio_ia.js"></script>
+  <script src="../js/comun.js"></script>
+</body>
+</html>

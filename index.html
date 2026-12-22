@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Producción: URL HTTPS del backend desplegado -->
+  <meta name="cuidapata-backend" content="">
+  <title>CuidaPata — Orientación ante heridas en mascotas</title>
+  <!-- Bootstrap 5 CSS para diseño adaptable -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+</head>
+<body>
+  <!-- Barra de navegación principal -->
+  <nav class="navbar navbar-expand-lg navbar-dark cp-navbar sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> CuidaPata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/analizar.html"><i class="bi bi-camera" aria-hidden="true"></i> Analizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/veterinarias.html"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clínicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/historial.html"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a></li>
+          <li class="nav-item" id="nav-sesion"><a class="nav-link" href="pages/login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <!-- Aviso visible obligatorio -->
+    <div class="cp-aviso-legal mb-4" role="note">
+      <i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Aviso importante:</strong>
+      CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
+    </div>
+
+    <!-- Sección 1: Inicio (Presentación de CuidaPata) -->
+    <section class="cp-hero mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge text-bg-success mb-2">Perros · Gatos · Mascotas</span>
+          <h1 class="display-6 fw-bold mb-3">
+            Orientación rápida si tu mascota tiene una herida
+          </h1>
+          <p class="lead mb-4">
+            Toma o sube una fotografía de la herida, responde como máximo cuatro preguntas sencillas y descubre qué tan urgente es llevarla al veterinario más cercano.
+          </p>
+          <div class="d-grid gap-3 d-sm-flex">
+            <a href="pages/analizar.html" class="btn btn-cp-primario cp-btn-grande">
+              <i class="bi bi-camera" aria-hidden="true"></i> Analizar herida ahora
+            </a>
+            <a href="pages/veterinarias.html" class="btn btn-cp-secundario cp-btn-grande">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i> Ver veterinarias cercanas
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center">
+          <div class="cp-card p-4">
+            <div class="cp-icono-seccion"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+            <p class="fw-bold mt-2 mb-1">Tú decides qué se envía</p>
+            <p class="text-muted small mb-0">
+              La foto de la herida solo se envía a la IA si lo aceptas, y CuidaPata no la guarda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 6: Información (Cómo funciona el sistema) -->
+    <section id="como-funciona" class="mb-4">
+      <h2 class="h3 fw-bold mb-3">¿Cómo funciona CuidaPata?</h2>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icono-seccion"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mt-2">1. Análisis con IA</h3>
+            <p class="text-muted mb-0">
+              Una IA externa (Google Gemini) mira la foto, con tu permiso, para identificar el posible tipo de herida y su nivel de confianza. Si la foto está borrosa, solicita otra.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icono-seccion"><i class="bi bi-list-check" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mt-2">2. Sistema Experto</h3>
+            <p class="text-muted mb-0">
+              Combina la imagen con un máximo de 4 preguntas clave (sangrado, tiempo, decaimiento, pus) usando reglas condicionales para definir si es <strong>Cuidar en casa</strong>, <strong>Ir pronto</strong> o <strong>Ir ya</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icono-seccion"><i class="bi bi-map" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mt-2">3. Búsqueda de Clínicas</h3>
+            <p class="text-muted mb-0">
+              Si hace falta atención veterinaria, usa tu GPS y calcula la distancia (Haversine) para mostrarte las clínicas más cercanas y cómo llegar.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icono-seccion"><i class="bi bi-chat-dots" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mt-2">4. Asistente IA</h3>
+            <p class="text-muted mb-0">
+              Conversa en lenguaje natural sobre los resultados. Explica la urgencia, las reglas activadas y orienta usando las veterinarias cercanas. Backend seguro sin claves en el navegador.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clases que contempla la propuesta -->
+    <section class="cp-card p-4 mb-4">
+      <h2 class="h4 fw-bold mb-3">Tipos de heridas contempladas</h2>
+      <div class="row g-2">
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">1. Rasguño</span></div>
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">2. Corte</span></div>
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">3. Herida profunda</span></div>
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">4. Mordedura</span></div>
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">5. Quemadura</span></div>
+        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">6. Posible infección</span></div>
+      </div>
+    </section>
+
+    <!-- Sección de Pruebas del Sistema (Etapa 7) -->
+    <section class="cp-card p-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <h2 class="h5 fw-bold mb-1">Verificación académica del sistema</h2>
+          <p class="text-muted mb-0">
+            Ejecuta los 5 casos obligatorios, las reglas del sistema experto, la búsqueda Haversine/A* y el control de calidad de las fotos.
+          </p>
+        </div>
+        <button type="button" id="btn-probar-sistema" class="btn btn-outline-success cp-btn-grande">
+          <i class="bi bi-clipboard-check" aria-hidden="true"></i> PROBAR SISTEMA
+        </button>
+      </div>
+      <div id="caja-resultado-pruebas" class="alert alert-info mt-3 mb-0 d-none" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="cp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Orientación asistida por IA; no sustituye a un veterinario.</p>
+      <p class="mb-0 small">CuidaPata — Proyecto Universitario de Inteligencia Artificial (UNA Puno) · <a href="pages/privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/calidad_imagen.js"></script>
+  <script src="js/sistema_experto.js"></script>
+  <script src="js/busqueda.js"></script>
+  <script src="js/pruebas.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/servicio_ia.js"></script>
+  <script src="js/comun.js"></script>
+</body>
+</html>

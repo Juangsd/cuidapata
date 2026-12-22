@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Producción: URL HTTPS del backend desplegado -->
+  <meta name="cuidapata-backend" content="">
+  <title>Historial — CuidaPata</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="../iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="../iconos/icono-192.png">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark cp-navbar sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> CuidaPata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="analizar.html"><i class="bi bi-camera" aria-hidden="true"></i> Analizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="veterinarias.html"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clínicas</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="historial.html"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a></li>
+          <li class="nav-item" id="nav-sesion"><a class="nav-link" href="login.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Iniciar sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4" style="max-width: 1040px;">
+    <h1 class="h2 fw-bold mb-3">Mascotas e historial</h1>
+    <div id="estado-historial" class="cp-card p-4" role="status"></div>
+
+    <div id="contenido-historial" class="row g-4 d-none">
+      <section class="col-lg-5">
+        <div class="cp-card p-4">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+            <h2 id="titulo-mascotas" class="h5 fw-bold mb-0">Mis mascotas</h2>
+            <button type="button" id="btn-nueva-mascota" class="btn btn-cp-primario btn-sm">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i> Registrar
+            </button>
+          </div>
+          <div id="lista-mascotas"></div>
+        </div>
+      </section>
+      <section class="col-lg-7">
+        <div class="cp-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 id="titulo-consultas" class="h5 fw-bold mb-0">Historial</h2>
+            <div id="acciones-mascota" class="d-flex gap-2 d-none">
+              <button type="button" id="btn-editar-mascota" class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil" aria-hidden="true"></i> Editar</button>
+              <button type="button" id="btn-borrar-mascota" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash" aria-hidden="true"></i> Eliminar</button>
+            </div>
+          </div>
+          <p class="small text-muted">Las consultas sin validar son orientación de una IA, no un diagnóstico.</p>
+          <div id="lista-consultas" aria-live="polite"></div>
+          <div id="paginacion-consultas" class="d-flex justify-content-between align-items-center mt-3"></div>
+        </div>
+      </section>
+      <section class="col-12 text-end">
+        <button type="button" id="btn-eliminar-cuenta" class="btn btn-link link-danger btn-sm">Eliminar mi cuenta</button>
+      </section>
+    </div>
+
+    <div class="modal fade" id="modal-cuenta" tabindex="-1" aria-labelledby="titulo-modal-cuenta" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="titulo-modal-cuenta" class="modal-title h5">Eliminar mi cuenta</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Se borrarán tu cuenta y tus mascotas, con sus fotos y consultas. Si eres veterinario, las consultas que registraste o validaste en mascotas de otras personas se conservarán en su historial, sin ningún dato tuyo. No se puede deshacer.</p>
+            <div id="estado-cuenta" class="mt-3" role="status"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" id="btn-confirmar-cuenta" class="btn btn-danger">Eliminar mi cuenta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-mascota" tabindex="-1" aria-labelledby="titulo-modal-mascota" aria-hidden="true">
+      <div class="modal-dialog">
+        <form id="form-mascota" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 id="titulo-modal-mascota" class="modal-title h5">Registrar mascota</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body row g-3">
+            <div class="col-sm-7">
+              <label for="mascota-nombre" class="form-label fw-semibold">Nombre</label>
+              <input id="mascota-nombre" name="nombre" class="form-control" maxlength="60" required>
+              <div class="invalid-feedback">Escribe el nombre.</div>
+            </div>
+            <div class="col-sm-5">
+              <label for="mascota-especie" class="form-label fw-semibold">Especie</label>
+              <select id="mascota-especie" name="especie" class="form-select">
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="mascota-raza" class="form-label fw-semibold">Raza (opcional)</label>
+              <input id="mascota-raza" name="raza" class="form-control" maxlength="60">
+            </div>
+            <div class="col-sm-6">
+              <label for="mascota-edad" class="form-label fw-semibold">Edad en meses (opcional)</label>
+              <input id="mascota-edad" name="edad_meses" type="number" min="0" max="600" step="1" class="form-control">
+              <div class="invalid-feedback">Entre 0 y 600 meses, sin decimales.</div>
+            </div>
+            <div class="col-sm-6">
+              <label for="mascota-peso" class="form-label fw-semibold">Peso en kg (opcional)</label>
+              <input id="mascota-peso" name="peso_kg" type="number" min="0.01" max="200" step="0.01" class="form-control">
+              <div class="invalid-feedback">Entre 0.01 y 200 kg.</div>
+            </div>
+            <div class="col-12">
+              <label for="mascota-foto" class="form-label fw-semibold">Foto de perfil (opcional)</label>
+              <input id="mascota-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="form-control">
+              <div class="form-text">Se guarda en el servidor y solo la ven las personas con acceso a esta mascota.</div>
+            </div>
+            <div id="estado-mascota" class="col-12" role="status"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="btn-guardar-mascota" class="btn btn-cp-primario">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-borrar" tabindex="-1" aria-labelledby="titulo-modal-borrar" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="titulo-modal-borrar" class="modal-title h5">Eliminar mascota</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Se eliminará <strong id="nombre-a-borrar"></strong> con su foto y todas sus consultas. No se puede deshacer.</p>
+            <div id="estado-borrar" class="mt-3" role="status"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" id="btn-confirmar-borrado" class="btn btn-danger">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Orientación asistida por IA; no sustituye a un veterinario.</p>
+      <p class="mb-0 small">CuidaPata — Proyecto Universitario de Inteligencia Artificial (UNA Puno) · <a href="privacidad.html">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/servicio_ia.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/historial.js"></script>
+</body>
+</html>
