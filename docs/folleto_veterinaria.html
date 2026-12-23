@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folleto CuidaPata para veterinarias</title>
+  <link rel="icon" href="../iconos/icono-192.png">
+  <style>
+    :root { --marino: #14284B; --teal: #3F7772; --dorado: #D7A62A; --crema: #F7F2E8; --texto: #263238; }
+    * { box-sizing: border-box; margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: #e9e6de; color: var(--texto); font: 1.05rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    img { display: block; max-width: 100%; height: auto; }
+    ul, ol { list-style: none; padding: 0; }
+    h2 { color: var(--marino); font-size: 1.45rem; line-height: 1.2; }
+
+    .barra { max-width: 297mm; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+    .barra button { padding: .75rem 1.25rem; border: 0; border-radius: .75rem; background: var(--teal); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .barra button:focus-visible, .direccion:focus-visible { outline: 3px solid var(--marino); outline-offset: 2px; }
+    .barra p { flex: 1 1 18rem; font-size: .9rem; }
+
+    .cara { width: 297mm; height: 209.5mm; margin: 0 auto 1.5rem; background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
+    .panel { padding: 10mm 8mm; display: flex; flex-direction: column; gap: 5mm; min-width: 0; }
+    .panel + .panel { border-left: 1px dashed #d9cfb8; }
+    .caja { background: var(--crema); border-radius: 4mm; padding: 5mm; }
+    .titulo { display: flex; align-items: center; gap: 3mm; margin-bottom: 3mm; }
+    .titulo img { width: 15mm; flex: none; }
+    .crece { flex: 1; }
+
+    .portada { background: var(--marino); color: #fff; text-align: center; justify-content: space-between; border-bottom: 4mm solid var(--dorado); }
+    .portada h1 { font-size: 3rem; line-height: 1; }
+    .portada h1 span { display: block; margin-top: 4mm; font-size: 1.5rem; line-height: 1.2; }
+    .insignia { align-self: center; background: var(--dorado); color: var(--texto); font-size: 1.15rem; font-weight: 700; padding: 2mm 5mm; border-radius: 10mm; }
+    .foto { background: var(--crema) url("../iconos/huellas.svg"); border-radius: 5mm; padding: 5mm; }
+
+    .lista li { display: flex; align-items: center; gap: 3mm; padding: 2.5mm 0; font-size: 1.15rem; }
+    .lista span { flex: none; font-size: 1.5rem; }
+    .crece { display: flex; flex-direction: column; }
+    .crece .lista { flex: 1; display: flex; flex-direction: column; }
+    .crece .lista li { flex: 1; }
+    .lista li + li { border-top: 1px solid #e5dac3; }
+    .aviso { border: 1.5px solid var(--dorado); border-radius: 3mm; padding: 3mm 4mm; font-size: .9rem; }
+
+    .pasos { display: flex; flex-direction: column; gap: 4mm; flex: 1; }
+    .pasos li { flex: 1; display: flex; align-items: center; gap: 4mm; background: var(--crema); border-left: 2mm solid var(--teal); border-radius: 3mm; padding: 3mm 4mm; font-size: 1.15rem; font-weight: 600; }
+    .pasos b { flex: none; width: 10mm; height: 10mm; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: #fff; }
+    .pasos img { width: 14mm; height: 14mm; object-fit: contain; margin-left: auto; flex: none; }
+
+    .semaforo { display: flex; flex-direction: column; gap: 4mm; flex: 1; }
+    .semaforo li { flex: 1; display: flex; align-items: center; gap: 4mm; border-radius: 4mm; padding: 4mm 5mm; }
+    .semaforo span { flex: none; width: 15mm; height: 15mm; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.9rem; line-height: 1; }
+    .semaforo strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+    .verde { background: #15803d; color: #fff; }
+    .amarillo { background: var(--dorado); }
+    .rojo { background: #b91c1c; color: #fff; }
+    .gris { background: #eceff0; border: 1mm solid var(--dorado); }
+
+    .cierre { align-items: center; justify-content: space-between; text-align: center; background: var(--crema) url("../iconos/huellas.svg"); }
+    .cierre .gato { width: 60mm; }
+    .cierre .caja { background: #fff; width: 100%; }
+    .marca { display: flex; align-items: center; justify-content: center; gap: 3mm; color: var(--marino); font-size: 1.5rem; font-weight: 800; }
+    .marca img { width: 12mm; border-radius: 2mm; }
+    .direccion { display: block; min-height: 1.9rem; margin-top: 2mm; border-bottom: 1.5px solid var(--teal); font-weight: 700; overflow-wrap: anywhere; }
+    .pie { font-size: .85rem; }
+
+    @media screen and (max-width: 1130px) {
+      .cara { width: 100%; max-width: 560px; height: auto; grid-template-columns: 1fr; margin-bottom: 0; }
+      .panel { padding: 1.5rem 1.1rem; }
+      .panel + .panel { border-left: 0; }
+      .portada { gap: 1.5rem; }
+      .portada h1 { font-size: 2.6rem; }
+    }
+
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .barra { display: none; }
+      .cara { margin: 0; break-inside: avoid; }
+      .cara + .cara { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="barra">
+    <button type="button" onclick="window.print()">🖨️ Imprimir o guardar en PDF</button>
+    <p>Elige A4 horizontal, doble cara y voltear por el borde corto. Antes, escribe la dirección de la app al final del folleto.</p>
+  </div>
+
+  <main>
+    <section class="cara" aria-label="Cara 1: qué es y cómo empezar">
+      <div class="panel portada">
+        <h1>CuidaPata <span>Apoyo veterinario con IA</span></h1>
+        <div class="foto"><img src="../iconos/mascotas/duo.webp" width="960" height="688" alt="Un perro y un gato con bufanda"></div>
+        <p class="insignia">Orienta, no diagnostica</p>
+      </div>
+
+      <div class="panel">
+        <div class="caja crece">
+          <div class="titulo"><img src="../iconos/no-concluyente.svg" width="96" height="96" alt=""><h2>¿Qué hace?</h2></div>
+          <ul class="lista">
+            <li><span>📷</span><p>Analiza una foto y 4 preguntas.</p></li>
+            <li><span>🚦</span><p>Muestra un semáforo de urgencia.</p></li>
+            <li><span>📋</span><p>Guarda historial y sugiere clínicas.</p></li>
+          </ul>
+        </div>
+        <img src="../iconos/mascotas/perro.webp" width="440" height="603" alt="" style="width: 44mm; margin: 0 auto;">
+        <p class="aviso">⚠️ No sustituye la evaluación veterinaria.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Empieza en 4 pasos</h2>
+        <ol class="pasos">
+          <li><b>1</b> Crea tu cuenta o inicia sesión. <img src="../iconos/icono-192.png" width="192" height="192" alt="" style="border-radius: 3mm;"></li>
+          <li><b>2</b> Registra la mascota. <img src="../iconos/mascotas/gato.webp" width="440" height="568" alt=""></li>
+          <li><b>3</b> Sube una foto nítida y responde. <img src="../iconos/no-concluyente.svg" width="96" height="96" alt=""></li>
+          <li><b>4</b> Mira el resultado y el mapa. <img src="../iconos/clinica.svg" width="96" height="96" alt=""></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cara" aria-label="Cara 2: semáforo y ayuda">
+      <div class="panel">
+        <h2>Semáforo de urgencia</h2>
+        <ul class="semaforo">
+          <li class="verde"><span>🟢</span><div><strong>Cuidar en casa</strong>Vigila su evolución.</div></li>
+          <li class="amarillo"><span>🟡</span><div><strong>Ir pronto</strong>Conviene una consulta pronta.</div></li>
+          <li class="rojo"><span>🔴</span><div><strong>Ir ya</strong>Necesita atención urgente.</div></li>
+          <li class="gris"><span>⚠️</span><div><strong>No concluyente</strong>Prevalece tu criterio.</div></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="caja">
+          <div class="titulo"><img src="../iconos/chat-vacio.svg" width="96" height="96" alt=""><h2>Chat y clínicas</h2></div>
+          <ul class="lista">
+            <li><span>💬</span><p>Pregunta síntomas en el chat.</p></li>
+            <li><span>📍</span><p>Mapa con clínicas cercanas <strong>(de demostración)</strong>.</p></li>
+          </ul>
+        </div>
+        <div class="caja crece">
+          <div class="titulo"><img src="../iconos/historial-vacio.svg" width="96" height="96" alt=""><h2>Si algo falla</h2></div>
+          <ul class="lista">
+            <li><span>📷</span><p>Foto rechazada → prueba más nítida.</p></li>
+            <li><span>⏳</span><p>Servicio ocupado → espera un momento.</p></li>
+            <li><span>📶</span><p>Sin internet → recupera la conexión.</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel cierre">
+        <div class="caja">
+          <h2>🔒 Privacidad</h2>
+          <p style="margin-top: 2mm;">La foto solo se envía a la IA si aceptas el aviso.</p>
+        </div>
+        <img class="gato" src="../iconos/mascotas/gato.webp" width="440" height="568" alt="">
+        <div class="caja">
+          <p class="marca"><img src="../iconos/icono-192.png" width="192" height="192" alt=""> CuidaPata</p>
+          <p style="margin-top: 3mm;">Entra en:</p>
+          <span class="direccion" contenteditable="plaintext-only" role="textbox" aria-label="Dirección de la app" spellcheck="false"></span>
+        </div>
+        <p class="pie">Para técnicos, ver README.md</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

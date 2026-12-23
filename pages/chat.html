@@ -36,6 +36,17 @@
     </div>
   </nav>
 
+  <header class="cp-cabecera cp-ola">
+    <div class="container">
+      <div>
+        <h1>Asistente IA CuidaPata</h1>
+        <p>Pregunta por tu resultado, qué hacer mientras vas al veterinario o cuál clínica te queda más cerca.</p>
+        <span id="chat-estado-backend" class="badge text-bg-secondary">Verificando backend…</span>
+      </div>
+      <img src="../iconos/mascotas/perro.webp" width="440" height="603" alt="">
+    </div>
+  </header>
+
   <main class="container my-4" style="max-width: 780px;">
     <div class="cp-aviso-legal mb-3" role="note">
       <i class="bi bi-info-circle" aria-hidden="true"></i> CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
@@ -44,15 +55,6 @@
     <div id="aviso-offline" class="alert alert-secondary d-none mb-3" role="status">
       <i class="bi bi-wifi-off" aria-hidden="true"></i> <strong>Modo sin conexión:</strong> el chat requiere Internet para contactar al backend y al modelo de lenguaje.
     </div>
-
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-      <h1 class="h2 fw-bold mb-0">Asistente IA CuidaPata</h1>
-      <span id="chat-estado-backend" class="badge text-bg-secondary">Verificando backend…</span>
-    </div>
-
-    <p class="text-muted mb-3">
-      Pregunta sobre los resultados de tu análisis, las reglas de urgencia, qué hacer mientras vas al veterinario o cuál clínica te queda más cerca.
-    </p>
 
     <!-- Selector de mascota con sesión, o aviso de modo invitado (js/comun.js) -->
     <div id="bloque-mascota" class="mb-4"></div>

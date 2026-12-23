@@ -2,7 +2,7 @@
    Al publicar cambios en CSS, JS o iconos hay que subir VERSION: esos archivos se sirven desde la caché. */
 "use strict";
 
-const VERSION = "cuidapata-v6";
+const VERSION = "cuidapata-v7";
 const PROPIOS = [
   "offline.html", "index.html", "manifest.json",
   "css/estilos.css", "css/chat.css",

@@ -261,11 +261,12 @@ Un solo servicio sirve la web y la API, con SQLite y las fotos en un volumen. Us
    | `RUTA_FOTOS` | `/data/uploads` |
    | `TRUST_PROXY` | `1` |
    | `PROXY_CONFIRMADO` | `1` |
-   | `GROQ_API_KEY` | Tu clave (análisis de fotos) |
+   | `GROQ_API_KEY` | Opcional. Tu clave: sin ella (ni la de Gemini) no hay análisis de fotos |
    | `GROQ_MODEL` | Opcional; por defecto `qwen/qwen3.8-27b` |
    | `GEMINI_API_KEY` | Opcional; solo se usa si falta `GROQ_API_KEY`. De un proyecto con facturación |
-   | `OPENAI_API_KEY` | Tu clave (chat) |
+   | `OPENAI_API_KEY` | Opcional. Tu clave: sin ella no hay chat |
 
+   - Las cinco primeras son **obligatorias**; las claves de IA, opcionales.
    - `PORT` lo pone Railway: no lo definas.
    - `HOST` no hace falta: en producción es `0.0.0.0`.
    - `SESSION_SECRET` **no se usa**. Las sesiones no van firmadas: cada una es un código aleatorio de 256 bits, y la base solo guarda su hash.

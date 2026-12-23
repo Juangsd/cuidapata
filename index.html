@@ -37,100 +37,109 @@
     </div>
   </nav>
 
-  <main class="container my-4">
-    <!-- Aviso visible obligatorio -->
-    <div class="cp-aviso-legal mb-4" role="note">
-      <i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Aviso importante:</strong>
-      CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
-    </div>
-
+  <main>
     <!-- Sección 1: Inicio (Presentación de CuidaPata) -->
-    <section class="cp-hero mb-4">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge text-bg-warning mb-2">Perros · Gatos · Mascotas</span>
-          <h1 class="display-6 fw-bold mb-3">
-            Orientación rápida si tu mascota tiene una herida
-          </h1>
-          <p class="lead mb-4">
-            Toma o sube una fotografía de la herida, responde como máximo cuatro preguntas sencillas y descubre qué tan urgente es llevarla al veterinario más cercano.
+    <section class="cp-portada cp-ola">
+      <div class="container cp-portada-rejilla">
+        <div class="cp-portada-texto">
+          <h1>¿Tu mascota tiene una herida? Sepamos qué tan urgente es</h1>
+          <p class="lead">
+            Sube una foto, responde cuatro preguntas sencillas y descubre si puedes cuidarla en casa o debe ir al veterinario.
           </p>
-          <div class="d-grid gap-3 d-sm-flex">
-            <a href="pages/analizar.html" class="btn btn-cp-primario cp-btn-grande">
+          <div class="d-grid gap-3 d-sm-flex flex-wrap">
+            <a href="pages/analizar.html" class="btn btn-cp-marino cp-btn-grande">
               <i class="bi bi-camera" aria-hidden="true"></i> Analizar herida ahora
             </a>
             <a href="pages/veterinarias.html" class="btn btn-cp-secundario cp-btn-grande">
               <i class="bi bi-geo-alt" aria-hidden="true"></i> Ver veterinarias cercanas
             </a>
           </div>
-          <p class="small mt-3 mb-0">
-            <i class="bi bi-shield-check" aria-hidden="true"></i> <strong>Tú decides qué se envía:</strong> la foto de la herida solo llega a la IA si lo aceptas, y CuidaPata no la guarda.
+          <p class="cp-portada-nota">
+            <i class="bi bi-shield-check" aria-hidden="true"></i> La foto solo llega a la IA si lo aceptas, y CuidaPata no la guarda.
           </p>
         </div>
-        <div class="col-lg-5 text-center order-first order-lg-last">
-          <img src="iconos/mascotas/duo.webp" class="cp-mascota cp-mascota-hero" width="960" height="688" alt="Un perro y un gato con bufanda, sentados juntos" loading="lazy">
+        <div class="cp-portada-mascotas">
+          <img src="iconos/mascotas/duo.webp" width="960" height="688" alt="Un perro y un gato con bufanda, sentados juntos">
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <!-- Aviso visible obligatorio -->
+      <div class="cp-aviso-legal" role="note">
+        <i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Aviso importante:</strong>
+        CuidaPata es una herramienta de orientación. No proporciona diagnósticos médicos ni reemplaza la evaluación de un veterinario.
+      </div>
+    </div>
 
     <!-- Sección 6: Información (Cómo funciona el sistema) -->
-    <section id="como-funciona" class="mb-4">
-      <h2 class="h3 fw-bold mb-3">¿Cómo funciona CuidaPata?</h2>
-      <div class="row g-3">
-        <div class="col-md-6 col-lg-3">
-          <div class="cp-card p-4 h-100">
-            <img src="iconos/no-concluyente.svg" class="cp-ilustracion" width="64" height="64" alt="" loading="lazy">
-            <h3 class="h5 fw-bold mt-2">1. Análisis con IA</h3>
-            <p class="text-muted mb-0">
-              Una IA externa mira la foto, con tu permiso, para identificar el posible tipo de herida y su nivel de confianza. Si la foto está borrosa, solicita otra.
-            </p>
-          </div>
+    <section id="como-funciona" class="container cp-seccion">
+      <h2 class="cp-titulo">¿Cómo funciona CuidaPata?</h2>
+      <ol class="cp-pasos">
+        <li class="cp-paso cp-paso-verde">
+          <img src="iconos/no-concluyente.svg" width="96" height="96" alt="" loading="lazy">
+          <h3>Sube una foto</h3>
+          <p>Con tu permiso, una IA mira la foto y propone el tipo de herida. Si está borrosa, te pide otra.</p>
+        </li>
+        <li class="cp-paso cp-paso-marino">
+          <img src="iconos/historial-vacio.svg" width="96" height="96" alt="" loading="lazy">
+          <h3>Responde 4 preguntas</h3>
+          <p>Sangrado, tiempo, ánimo e hinchazón. Con eso, un sistema de reglas decide el nivel de urgencia.</p>
+        </li>
+        <li class="cp-paso cp-paso-dorado">
+          <img src="iconos/clinica.svg" width="96" height="96" alt="" loading="lazy">
+          <h3>Encuentra una clínica</h3>
+          <p>Si hace falta atención, un mapa ordena las clínicas de demostración por cercanía.</p>
+        </li>
+        <li class="cp-paso cp-paso-arena">
+          <img src="iconos/chat-vacio.svg" width="96" height="96" alt="" loading="lazy">
+          <h3>Resuelve tus dudas</h3>
+          <p>El asistente te explica el resultado con palabras sencillas y qué hacer mientras tanto.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Los tres niveles de urgencia que puede dar el sistema experto -->
+    <section class="cp-franja cp-ola cp-ola-arriba">
+      <div class="container cp-niveles">
+        <div class="cp-niveles-texto">
+          <h2 class="cp-titulo">Una respuesta clara, en tres colores</h2>
+          <p>El color te dice con qué rapidez actuar. Ante la duda, elige siempre la opción más prudente.</p>
+          <img src="iconos/mascotas/perro.webp" width="440" height="603" alt="" loading="lazy">
         </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="cp-card p-4 h-100">
-            <img src="iconos/historial-vacio.svg" class="cp-ilustracion" width="64" height="64" alt="" loading="lazy">
-            <h3 class="h5 fw-bold mt-2">2. Sistema Experto</h3>
-            <p class="text-muted mb-0">
-              Combina la imagen con un máximo de 4 preguntas clave (sangrado, tiempo, decaimiento, pus) usando reglas condicionales para definir si es <strong>Cuidar en casa</strong>, <strong>Ir pronto</strong> o <strong>Ir ya</strong>.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="cp-card p-4 h-100">
-            <img src="iconos/clinica.svg" class="cp-ilustracion" width="64" height="64" alt="" loading="lazy">
-            <h3 class="h5 fw-bold mt-2">3. Búsqueda de Clínicas</h3>
-            <p class="text-muted mb-0">
-              Si hace falta atención veterinaria, usa tu GPS y calcula la distancia (Haversine) para mostrarte las clínicas más cercanas y cómo llegar.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="cp-card p-4 h-100">
-            <img src="iconos/chat-vacio.svg" class="cp-ilustracion" width="64" height="64" alt="" loading="lazy">
-            <h3 class="h5 fw-bold mt-2">4. Asistente IA</h3>
-            <p class="text-muted mb-0">
-              Conversa en lenguaje natural sobre los resultados. Explica la urgencia, las reglas activadas y orienta usando las veterinarias cercanas. Backend seguro sin claves en el navegador.
-            </p>
-          </div>
-        </div>
+        <ul class="cp-niveles-lista">
+          <li class="cp-nivel-casa"><i class="bi bi-house-heart-fill" aria-hidden="true"></i><div><strong>Cuidar en casa</strong><span>Sin señales de alarma: vigila cómo evoluciona.</span></div></li>
+          <li class="cp-nivel-pronto"><i class="bi bi-clock-fill" aria-hidden="true"></i><div><strong>Ir pronto</strong><span>Conviene una consulta veterinaria pronta.</span></div></li>
+          <li class="cp-nivel-ya"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><div><strong>Ir ya</strong><span>Necesita atención urgente: no esperes.</span></div></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Clases que contempla la propuesta -->
-    <section class="cp-card p-4 mb-4">
-      <h2 class="h4 fw-bold mb-3">Tipos de heridas contempladas</h2>
-      <div class="row g-2">
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">1. Rasguño</span></div>
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">2. Corte</span></div>
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">3. Herida profunda</span></div>
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">4. Mordedura</span></div>
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">5. Quemadura</span></div>
-        <div class="col-6 col-md-4"><span class="badge text-bg-light border w-100 py-2 fs-6">6. Posible infección</span></div>
-      </div>
-    </section>
+    <div class="container cp-seccion cp-duo">
+      <!-- Clases que contempla la propuesta -->
+      <section class="cp-heridas">
+        <h2 class="cp-titulo">Tipos de heridas que reconoce</h2>
+        <ul>
+          <li>Rasguño</li>
+          <li>Corte</li>
+          <li>Herida profunda</li>
+          <li>Mordedura</li>
+          <li>Quemadura</li>
+          <li>Posible infección</li>
+        </ul>
+      </section>
+      <section class="cp-llamada">
+        <div>
+          <h2 class="cp-titulo">¿Tienes una duda?</h2>
+          <p>Pregúntale al asistente qué hacer mientras vas al veterinario.</p>
+          <a href="pages/chat.html" class="btn btn-cp-dorado cp-btn-grande"><i class="bi bi-chat-dots" aria-hidden="true"></i> Abrir el chat</a>
+        </div>
+        <img src="iconos/mascotas/gato.webp" width="440" height="568" alt="" loading="lazy">
+      </section>
+    </div>
 
     <!-- Sección de Pruebas del Sistema (Etapa 7) -->
-    <section class="cp-card p-4">
+    <section class="container mb-5"><div class="cp-card p-4">
       <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
           <h2 class="h5 fw-bold mb-1">Verificación académica del sistema</h2>
@@ -143,7 +152,7 @@
         </button>
       </div>
       <div id="caja-resultado-pruebas" class="alert alert-info mt-3 mb-0 d-none" role="status"></div>
-    </section>
+    </div></section>
   </main>
 
   <footer class="cp-footer py-3 mt-auto">
