@@ -22,7 +22,7 @@ async function arrancar(extra = {}) {
     cwd: tmp, // sin .env: la configuración sale solo de aquí
     stdio: ["ignore", "pipe", "inherit"],
     env: {
-      ...process.env, PORT: puerto, HOST: "127.0.0.1", OPENAI_API_KEY: "", GEMINI_API_KEY: "", TRUST_PROXY: "0", NODE_ENV: "",
+      ...process.env, PORT: puerto, HOST: "127.0.0.1", OPENAI_API_KEY: "", GROQ_API_KEY: "", GEMINI_API_KEY: "", TRUST_PROXY: "0", NODE_ENV: "",
       ORIGENES_PERMITIDOS: "http://localhost:8000", MAX_PETICIONES_POR_MINUTO: "1000",
       RUTA_BD: path.join(tmp, "prueba.db"), RUTA_FOTOS: path.join(tmp, "fotos"), ...extra
     }
@@ -285,15 +285,15 @@ test("Análisis de imagen: sin clave responde 503 y comparte el límite por IP",
   const enviar = () => c("POST", "/api/analizar-imagen", Buffer.from([0x89, 0x50, 0x4e, 0x47]));
   const r = await enviar();
   assert.equal(r.codigo, 503);
-  assert.match(r.datos.error, /no está configurado/);
+  assert.match(r.datos.error, /no configurado/);
   assert.deepEqual([(await enviar()).codigo, (await enviar()).codigo], [503, 429]);
   assert.equal((await c("GET", "/api/health")).datos.imagen, false);
 });
 
 test("Análisis de imagen: en producción exige cuenta; en local admite invitados", async () => {
   const pedir = async (NODE_ENV) => {
-    const c = cliente(await arrancar({ NODE_ENV, GEMINI_API_KEY: "ficticia", GEMINI_BASE_URL: "http://127.0.0.1:9", RUTA_BD: path.join(tmp, "cuentas.db") }));
-    // Un cuerpo que no es foto se rechaza con 415 antes de contactar con Gemini.
+    const c = cliente(await arrancar({ NODE_ENV, GROQ_API_KEY: "ficticia", GROQ_BASE_URL: "http://127.0.0.1:9", RUTA_BD: path.join(tmp, "cuentas.db") }));
+    // Un cuerpo que no es foto se rechaza con 415 antes de contactar con la IA.
     const enviar = async () => (await c("POST", "/api/analizar-imagen", Buffer.from("no es una foto"))).codigo;
     const invitado = await enviar();
     await c("POST", "/api/auth/registro", { nombre: "n", email: `n${NODE_ENV}@prueba.test`, password: CLAVE });

@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const { consultas, total } = await api(`/api/mascotas/${elegida}/consultas?pagina=${pagina}&limite=${LIMITE}`);
       if (mio !== turno) return;
       if (!total) {
-        mostrarEstado(zona, "vacio", "Esta mascota aún no tiene consultas guardadas.",
+        mostrarEstado(zona, "vacio", "Aún no hay historial. Las consultas que guardes de esta mascota aparecerán aquí.",
           crear("a", { className: "btn btn-cp-primario", href: "analizar.html", textContent: "Analizar una herida" }));
         return;
       }

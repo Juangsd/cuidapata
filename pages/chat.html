@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../css/estilos.css">
   <link rel="stylesheet" href="../css/chat.css">
   <link rel="manifest" href="../manifest.json">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#14284B">
   <link rel="icon" href="../iconos/icono-192.png">
   <link rel="apple-touch-icon" href="../iconos/icono-192.png">
 </head>
@@ -59,6 +59,14 @@
 
     <!-- Ventana de conversación -->
     <section class="cp-card chat-ventana" aria-live="polite" aria-label="Conversación con el asistente">
+      <!-- Se oculta con CSS en cuanto hay un mensaje del usuario -->
+      <div class="chat-vacio">
+        <img src="../iconos/mascotas/gato.webp" class="cp-mascota" width="440" height="568" alt="" loading="lazy">
+        <div>
+          <p class="h5 fw-bold mb-1">Inicia una consulta</p>
+          <p class="mb-0">Escribe tu pregunta o usa un acceso rápido.</p>
+        </div>
+      </div>
       <div id="chat-contenedor" class="chat-contenedor" role="log">
         <div id="chat-mensajes" class="chat-mensajes"></div>
       </div>
@@ -67,6 +75,19 @@
       <div id="chat-indicador" class="chat-indicador d-none" aria-live="polite">
         <span class="chat-typing"><span></span><span></span><span></span></span>
         <span class="chat-typing-texto">Escribiendo…</span>
+      </div>
+    </section>
+
+    <!-- Mini-mapa (js/mini_mapa.js): se ofrece si la conversación habla de acudir pronto -->
+    <section id="bloque-mini-mapa" class="cp-card p-3 mt-3 d-none">
+      <button type="button" id="btn-mini-mapa" class="btn btn-cp-secundario cp-btn-grande w-100" aria-expanded="false" aria-controls="panel-mini-mapa">
+        <i class="bi bi-map" aria-hidden="true"></i> <span id="texto-btn-mini-mapa">Ver clínicas cercanas</span>
+      </button>
+      <div id="panel-mini-mapa" class="d-none mt-3">
+        <p class="small mb-2"><span class="badge text-bg-warning">Demo</span> Mapa de referencia. Clínicas de demostración; verifica dirección y teléfono.</p>
+        <div id="mini-mapa-clinicas" class="cp-mini-mapa" role="region" aria-label="Mapa de clínicas veterinarias cercanas"></div>
+        <p id="origen-mini-mapa" class="small text-muted mt-2 mb-1" role="status"></p>
+        <a class="small" href="https://www.google.com/maps/search/?api=1&query=veterinaria" target="_blank" rel="noopener noreferrer">Buscar veterinarias reales en Google Maps (otra pestaña)</a>
       </div>
     </section>
 
@@ -109,6 +130,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="../js/busqueda.js"></script>
+  <script src="../js/mini_mapa.js"></script>
   <script src="../js/servicio_ia.js"></script>
   <script src="../js/asistente_ia.js"></script>
   <script src="../js/comun.js"></script>

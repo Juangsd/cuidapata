@@ -2,13 +2,15 @@
    Al publicar cambios en CSS, JS o iconos hay que subir VERSION: esos archivos se sirven desde la caché. */
 "use strict";
 
-const VERSION = "cuidapata-v4";
+const VERSION = "cuidapata-v6";
 const PROPIOS = [
   "offline.html", "index.html", "manifest.json",
   "css/estilos.css", "css/chat.css",
   "js/acceso.js", "js/app.js", "js/asistente_ia.js", "js/busqueda.js", "js/calidad_imagen.js", "js/comun.js", "js/geolocalizacion.js",
-  "js/historial.js", "js/pruebas.js", "js/servicio_ia.js", "js/sistema_experto.js", "js/vision.js",
-  "iconos/icono-192.png", "iconos/icono-512.png"
+  "js/historial.js", "js/mini_mapa.js", "js/pruebas.js", "js/servicio_ia.js", "js/sistema_experto.js", "js/vision.js",
+  "iconos/icono-192.png", "iconos/icono-512.png",
+  "iconos/mascotas/duo.webp", "iconos/mascotas/gato.webp", "iconos/mascotas/perro.webp",
+  "iconos/chat-vacio.svg", "iconos/clinica.svg", "iconos/historial-vacio.svg", "iconos/huellas.svg", "iconos/no-concluyente.svg"
 ];
 const BOOTSTRAP = [
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",

@@ -1,6 +1,6 @@
 # CuidaPata Backend — Proxy seguro para LLM
 
-Este backend protege las API keys (OpenAI para el chat, Gemini para las fotos) y guarda las cuentas y el historial.
+Este backend protege las API keys (OpenAI para el chat, Groq para las fotos) y guarda las cuentas y el historial.
 
 ## Requisitos
 
@@ -23,7 +23,9 @@ Este backend protege las API keys (OpenAI para el chat, Gemini para las fotos) y
    ```env
    OPENAI_API_KEY=sk-tu-clave-secreta-aqui
    OPENAI_MODEL=gpt-4o-mini
-   GEMINI_API_KEY=tu-clave-de-gemini
+   GROQ_API_KEY=tu-clave-de-groq
+   # GROQ_MODEL=qwen/qwen3.8-27b
+   # GEMINI_API_KEY=...  # Solo se usa si falta GROQ_API_KEY
    # OPENAI_BASE_URL=https://api.openai.com/v1  # Para Azure u otros compatibles
    PORT=3001
    ```
@@ -44,7 +46,7 @@ Este backend protege las API keys (OpenAI para el chat, Gemini para las fotos) y
 ## Endpoints
 
 ### `GET /api/health`
-Muestra el modelo configurado. `ok` es `false` si falta `OPENAI_API_KEY`; `imagen`, si falta `GEMINI_API_KEY`.
+Muestra el modelo configurado. `ok` es `false` si falta `OPENAI_API_KEY`; `imagen`, si faltan `GROQ_API_KEY` y `GEMINI_API_KEY`.
 
 **Respuesta:**
 ```json
@@ -89,7 +91,7 @@ Envía un mensaje al asistente IA con contexto opcional.
 ```
 
 ### `POST /api/analizar-imagen?especie=perro&zona=patas`
-Envía la foto (cuerpo binario JPG, PNG o WebP, 5 MB) a Gemini. Con `NODE_ENV=production` exige sesión (401 a invitados); en local no. **No guarda nada**: para el historial se usa `POST /api/consultas`. `especie` y `zona` son opcionales y de lista cerrada.
+Envía la foto (cuerpo binario JPG, PNG o WebP, 5 MB) a Groq, o a Gemini si solo existe `GEMINI_API_KEY`. Con `NODE_ENV=production` exige sesión (401 a invitados); en local no. **No guarda nada**: para el historial se usa `POST /api/consultas`. `especie` y `zona` son opcionales y de lista cerrada.
 
 ```json
 { "condicion": "Corte", "porcentaje": 82, "urgencia": "amarillo", "urgencia_determinada": true, "recomendacion": "..." }
@@ -98,9 +100,11 @@ Envía la foto (cuerpo binario JPG, PNG o WebP, 5 MB) a Gemini. Con `NODE_ENV=pr
 | Situación | Respuesta |
 |---|---|
 | Sin mascota o sin lesión | `Imagen No Válida` o `Sin herida visible`, 0 y verde |
-| Respuesta ilegible de Gemini | `Análisis no concluyente`, 0, verde y `urgencia_determinada: false` |
-| Falta `GEMINI_API_KEY` o Gemini responde 429 | 503 |
-| Otro error de Gemini · más de 15 s | 502 · 504 |
+| Respuesta ilegible de la IA | `Análisis no concluyente`, 0, verde y `urgencia_determinada: false` |
+| Faltan las claves, o la IA sigue en 429 o 503 | 503 |
+| Otro error de la IA · más de 20 s en total | 502 · 504 |
+
+Con Groq, los 429, 503 y fallos de red se reintentan hasta 3 veces (1, 2 y 4 s, o lo que pida `Retry-After`), siempre dentro de los 20 s.
 
 ### Cuentas, mascotas e historial
 
@@ -154,7 +158,7 @@ backend/
 ├── package.json
 ├── server.js          # Servidor Express + proxy a OpenAI
 ├── db.js              # Esquema SQLite y migración
-├── vision.js          # Análisis de fotos con Gemini
+├── vision.js          # Análisis de fotos con Groq (respaldo: Gemini)
 ├── usuarios.js        # Cuentas, mascotas e historial
 ├── administrar.mjs    # Roles y vínculos con veterinarios
 ├── datos/, uploads/   # Base de datos y fotos (NO commitear)

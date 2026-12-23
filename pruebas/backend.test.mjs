@@ -30,7 +30,7 @@ registerHooks({
     DOBLES[id] ? { url: `data:text/javascript,${DOBLES[id]}`, shortCircuit: true } : sig(id, ctx)
 });
 for (const v of ["HOST", "ORIGENES_PERMITIDOS", "MAX_PETICIONES_POR_MINUTO", "TRUST_PROXY", "PROXY_CONFIRMADO"]) delete process.env[v];
-process.env.OPENAI_API_KEY = process.env.GEMINI_API_KEY = "ficticia";
+process.env.OPENAI_API_KEY = process.env.GROQ_API_KEY = "ficticia";
 process.env.RUTA_BD = ":memory:";
 console.error = () => {};
 await import("../backend/server.js");

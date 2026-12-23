@@ -10,7 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilos.css">
   <link rel="manifest" href="../manifest.json">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#14284B">
   <link rel="icon" href="../iconos/icono-192.png">
   <link rel="apple-touch-icon" href="../iconos/icono-192.png">
 </head>
@@ -90,13 +90,15 @@
         <div class="form-check mb-0">
           <input type="checkbox" id="chk-consentimiento" class="form-check-input">
           <label for="chk-consentimiento" class="form-check-label">
-            Acepto que <strong>la foto se envía a un servicio de IA externo</strong> (Google Gemini) para analizarla. CuidaPata no la guarda. Evita que salgan personas o datos personales. <a href="privacidad.html" class="alert-link">Más información</a>
+            Acepto que <strong>la foto se envía a un servicio de IA externo</strong> (Groq o, según la configuración del sitio, Google Gemini) para analizarla. CuidaPata no la guarda. Evita que salgan personas o datos personales. <a href="privacidad.html" class="alert-link">Más información</a>
           </label>
         </div>
       </div>
 
       <div id="bloque-subida-foto" class="cp-zona-foto">
-        <p class="fw-semibold mb-3">Selecciona cómo deseas cargar la imagen:</p>
+        <img src="../iconos/mascotas/perro.webp" class="cp-mascota mb-2" width="440" height="603" alt="" loading="lazy">
+        <p class="h5 fw-bold mb-1">Sube una foto de tu mascota para comenzar</p>
+        <p class="mb-3">Selecciona cómo deseas cargar la imagen:</p>
         <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
           <button type="button" id="btn-tomar-foto" class="btn btn-cp-primario cp-btn-grande">
             <i class="bi bi-camera" aria-hidden="true"></i> Tomar foto con cámara

@@ -229,7 +229,7 @@ const { requiereAuth } = registrarRutasUsuarios(app, {
   produccion: PRODUCCION,
   niveles: NIVELES
 });
-// En producción no hay invitados: cada foto enviada a Gemini tiene una cuenta detrás (docs/decision_ia.md).
+// En producción no hay invitados: cada foto enviada a la IA tiene una cuenta detrás (docs/decision_ia.md).
 registrarRutaVision(app, { limitar: proteger("imagen"), clases: CLASES, ...(PRODUCCION && { exigirCuenta: requiereAuth }) });
 
 // Frontend. Lista cerrada: la raíz del proyecto también contiene .env, la base de datos y el dataset.
@@ -247,7 +247,7 @@ app.use((error, req, res, next) => {
 });
 
 app.get("/api/health", (req, res) => {
-  res.json({ ok: Boolean(OPENAI_API_KEY), imagen: Boolean(process.env.GEMINI_API_KEY), imagen_requiere_cuenta: PRODUCCION, servicio: "cuidapata-backend", modelo: OPENAI_MODEL });
+  res.json({ ok: Boolean(OPENAI_API_KEY), imagen: Boolean(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY), imagen_requiere_cuenta: PRODUCCION, servicio: "cuidapata-backend", modelo: OPENAI_MODEL });
 });
 
 app.listen(PORT, HOST, () => {

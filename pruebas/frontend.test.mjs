@@ -549,3 +549,82 @@ test("Interfaz: si falla el directorio de clínicas no queda el aviso de carga",
   assert.match(el["lista-veterinarias"].innerHTML, /No hay clínicas para mostrar/);
   assert.ok(el["aviso-datos-clinicas"].classList.contains("d-none"));
 });
+
+// --- Mini-mapa de clínicas ---
+
+/** Carga js/mini_mapa.js con un Leaflet simulado que anota lo que se dibuja; no pide teselas. */
+async function paginaMiniMapa({ guardado = {}, fetch, leaflet = true, auto = false } = {}) {
+  const mapas = [];
+  const popups = [];
+  const capa = { addTo: () => capa, clearLayers() { popups.length = 0; }, bindPopup: (c) => (popups.push(textos(c)), capa) };
+  const L = {
+    map: (id) => (mapas.push(id), { invalidateSize() {}, fitBounds() {}, remove() {} }),
+    tileLayer: () => capa, layerGroup: () => capa, circleMarker: () => capa, marker: () => capa
+  };
+  const p = crearPagina(["busqueda", "mini_mapa"], { extra: { ...(leaflet && { L }), ...(fetch && { fetch }) } });
+  p.ctx.document.head = { append: (n) => n.onerror?.() };
+  Object.entries(guardado).forEach(([k, v]) => p.guardado.set(k, JSON.stringify(v)));
+  p.ctx.document.getElementById("panel-mini-mapa").classList.add("d-none");
+  if (auto) p.ctx.document.getElementById("bloque-mini-mapa").dataset.abrirSiUrgente = "";
+  p.doc.listo();
+  await espera(20);
+  return Object.assign(p, { mapas, popups, abierto: () => !p.el["panel-mini-mapa"].classList.contains("d-none") });
+}
+
+test("Mini-mapa: existe en resultado y chat, y el botón lo muestra y oculta sin navegar", async () => {
+  const sri = [...leer("pages/veterinarias.html").matchAll(/leaflet@[^>]*integrity="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(sri.length, 2);
+  for (const hash of sri) assert.ok(leer("js/mini_mapa.js").includes(hash), "mismo SRI que veterinarias.html");
+  for (const f of ["pages/resultado.html", "pages/chat.html"]) {
+    const html = leer(f);
+    assert.match(html, /<button type="button" id="btn-mini-mapa"[^>]*aria-expanded="false" aria-controls="panel-mini-mapa"/, f);
+    assert.match(html, /id="panel-mini-mapa" class="d-none[\s\S]*id="mini-mapa-clinicas"[^>]*aria-label="Mapa de clínicas veterinarias cercanas"/, f);
+    assert.doesNotMatch(html, /leaflet@/, `${f}: Leaflet no bloquea la carga`);
+  }
+  const p = await paginaMiniMapa();
+  assert.deepEqual([p.abierto(), p.mapas.length], [false, 0], "nada se carga antes de pulsar");
+  await p.el["btn-mini-mapa"].click();
+  await espera(20);
+  assert.deepEqual([p.abierto(), ...p.mapas], [true, "mini-mapa-clinicas"]);
+  assert.ok(p.popups.length > 0 && p.popups.every((t) => /Clínica de demostración/.test(t) && !/Cómo llegar/.test(t)));
+  await p.el["btn-mini-mapa"].click();
+  assert.equal(p.abierto(), false);
+  assert.equal(p.ctx.location.href, "");
+});
+
+test("Mini-mapa: se abre solo si conviene ir al veterinario; en el chat solo se ofrece", async () => {
+  const con = (requiereVeterinaria, urgenciaIA) => ({ cuidapata_resultado: { modulo1: { urgenciaIA }, experto: { requiereVeterinaria } } });
+  assert.equal((await paginaMiniMapa({ auto: true, guardado: con(true, "verde") })).abierto(), true);
+  assert.equal((await paginaMiniMapa({ auto: true, guardado: con(false, "rojo") })).abierto(), true);
+  assert.equal((await paginaMiniMapa({ auto: true, guardado: con(false, "verde") })).abierto(), false);
+  const chat = await paginaMiniMapa({ guardado: con(true, "rojo") });
+  assert.equal(chat.abierto(), false);
+  const bloque = chat.el["bloque-mini-mapa"] || chat.ctx.document.getElementById("bloque-mini-mapa");
+  bloque.classList.add("d-none");
+  chat.ctx.CuidaPataMiniMapa.ofrecer("Limpia la zona y vigila su evolución.");
+  assert.ok(bloque.classList.contains("d-none"));
+  chat.ctx.CuidaPataMiniMapa.ofrecer("El nivel es IR YA: acude ahora.");
+  assert.ok(!bloque.classList.contains("d-none"));
+});
+
+test("Mini-mapa: sin clínicas, sin datos o sin Leaflet muestra el estado vacío", async () => {
+  const casos = [
+    { fetch: async () => ({ ok: true, json: async () => ({ veterinarias: [], zonasReferencia: [] }) }) },
+    { fetch: async () => { throw new TypeError("sin red"); } },
+    { leaflet: false }
+  ];
+  for (const caso of casos) {
+    const p = await paginaMiniMapa(caso);
+    await p.el["btn-mini-mapa"].click();
+    await espera(20);
+    assert.match(textos(p.el["mini-mapa-clinicas"]), /No hay clínicas cercanas disponibles/);
+    assert.equal(p.mapas.length, 0);
+  }
+});
+
+test("PWA: el service worker no interviene en las teselas de OpenStreetMap", () => {
+  const oyentes = {};
+  const ctx = vm.createContext({ URL, self: { location: { href: "https://x.example/sw.js" }, addEventListener: (t, f) => (oyentes[t] = f) } });
+  vm.runInContext(leer("sw.js"), ctx);
+  oyentes.fetch({ request: { url: "https://a.tile.openstreetmap.org/14/1/1.png", mode: "cors", method: "GET" }, respondWith: () => assert.fail("no debe guardarse") });
+});

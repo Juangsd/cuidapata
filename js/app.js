@@ -45,9 +45,10 @@ function renderizarResultadoRedNeuronal(resultado) {
 
   if (!resultado.confiable) {
     cajaResultado.classList.add("d-none");
-    estadoFoto.className = "alert alert-danger mt-3 mb-0";
+    estadoFoto.className = "alert alert-warning cp-no-concluyente mt-3 mb-0";
     estadoFoto.textContent = `No se puede emitir una clasificación confiable. ${resultado.motivoRechazo}`;
     if (resultado.urgenciaIA === "rojo" || resultado.urgenciaIA === "amarillo") {
+      estadoFoto.className = "alert alert-danger cp-no-concluyente mt-3 mb-0";
       estadoFoto.textContent += " La foto sugiere una posible urgencia: no esperes a repetirla y acude al veterinario.";
     }
     if (fieldsetEval) fieldsetEval.disabled = true;
@@ -605,8 +606,8 @@ function inicializarPaginaResultado() {
 
   if (btnVeterinarias) {
     btnVeterinarias.innerHTML = experto.requiereVeterinaria
-      ? '<i class="bi bi-geo-alt" aria-hidden="true"></i> Ver todas las clínicas y mapa'
-      : '<i class="bi bi-geo-alt" aria-hidden="true"></i> Ver veterinarias cercanas (si aparecen signos de alarma)';
+      ? '<i class="bi bi-geo-alt" aria-hidden="true"></i> Ver directorio completo de clínicas'
+      : '<i class="bi bi-geo-alt" aria-hidden="true"></i> Ver directorio de clínicas (si aparecen signos de alarma)';
   }
 
   // Integración Etapa 6: si es IR PRONTO o IR YA, buscamos automáticamente la veterinaria más cercana.
@@ -653,6 +654,7 @@ async function integrarBusquedaVeterinariaEnResultado() {
       } catch (_e) {
         // Ignorar
       }
+      window.CuidaPataMiniMapa?.actualizar();
 
       const badgeDemo = principal.esDemostrativo
         ? `<span class="badge text-bg-warning ms-1">Registro demostrativo</span>`
@@ -773,8 +775,8 @@ async function inicializarPaginaVeterinarias() {
     // Marcador de ubicación del usuario
     window.L.circleMarker([ubicacionUsuario.latitud, ubicacionUsuario.longitud], {
       radius: 9,
-      color: "#084298",
-      fillColor: "#0d6efd",
+      color: "#14284B",
+      fillColor: "#3F7772",
       fillOpacity: 0.9
     })
       .bindPopup("<strong>Tu ubicación actual / zona elegida</strong>")

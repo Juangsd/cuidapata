@@ -1,30 +1,107 @@
 /* ============================================================================
    CuidaPata — Estilos principales (Etapa 2: Interfaz web)
-   Paleta orientada al cuidado animal: azules, verdes y blancos,
+   Paleta oficial: azul marino, verde teal, dorado y crema,
    con botones grandes para celular y alto contraste.
    ============================================================================ */
 
 :root {
-  --cp-azul: #0d6efd;
-  --cp-azul-oscuro: #084298;
+  --color-nav: #14284B;
+  --color-secondary: #3F7772;
+  --color-accent: #D7A62A;
+  --color-bg-card: #F7F2E8;
+  --color-text: #263238;
+  --cp-azul-oscuro: var(--color-nav);
   --cp-verde: #198754;
-  --cp-verde-azulado: #0f766e;
-  --cp-verde-suave: #e8f5f1;
-  --cp-azul-suave: #eef5ff;
-  --cp-fondo: #f5f9fa;
+  --cp-verde-azulado: var(--color-secondary);
+  --cp-verde-suave: #edf4f2;
+  --cp-azul-suave: #eef1f6;
+  --cp-dorado-suave: #fcf5e1;
+  --cp-fondo: #ffffff;
   --cp-blanco: #ffffff;
-  --cp-texto: #1b2a2f;
-  --cp-texto-suave: #52666d;
-  --cp-borde: #d5e2e6;
+  --cp-texto: var(--color-text);
+  --cp-texto-suave: #4d5b61;
+  --cp-borde: #e5dac3;
   --cp-primary: var(--cp-verde-azulado);
-  --cp-primary-hover: #0b5c56;
+  --cp-primary-hover: #2f5b57;
 }
 
 /* Bootstrap con el color de la marca: enlaces, campos, casillas y botones "primary" */
 body {
-  --bs-link-color-rgb: 15, 118, 110;
-  --bs-link-hover-color-rgb: 11, 92, 86;
+  --bs-link-color-rgb: 47, 91, 87;
+  --bs-link-hover-color-rgb: 20, 40, 75;
+  --bs-secondary-color: var(--cp-texto-suave);
+  --bs-border-color: var(--cp-borde);
+  --bs-danger-rgb: 176, 42, 55;
+  --bs-code-color: var(--cp-primary-hover);
 }
+
+.form-range {
+  accent-color: var(--color-secondary);
+}
+
+.form-range::-webkit-slider-thumb { background-color: var(--color-secondary); }
+.form-range::-moz-range-thumb { background-color: var(--color-secondary); }
+
+.alert-info,
+.alert-success {
+  --bs-alert-color: #1f3f3c;
+  --bs-alert-bg: #e3eeec;
+  --bs-alert-border-color: #b5cfcb;
+  --bs-alert-link-color: #1f3f3c;
+}
+
+.alert-warning {
+  --bs-alert-color: #4f3b06;
+  --bs-alert-bg: var(--cp-dorado-suave);
+  --bs-alert-border-color: var(--color-accent);
+  --bs-alert-link-color: #4f3b06;
+}
+
+.alert-secondary {
+  --bs-alert-color: var(--color-text);
+  --bs-alert-bg: var(--cp-blanco);
+  --bs-alert-border-color: var(--cp-borde);
+}
+
+.text-bg-warning {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text) !important;
+}
+
+.cp-card .bg-light,
+.cp-card .alert-light {
+  background-color: var(--cp-blanco) !important;
+}
+
+.cp-card .border-success {
+  border-color: var(--color-secondary) !important;
+}
+
+.spinner-border.text-success {
+  color: var(--color-secondary) !important;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--cp-texto-suave);
+  --bs-btn-border-color: #8b969b;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #b02a37;
+  --bs-btn-border-color: #b02a37;
+}
+
+.btn-success,
+.btn-outline-success {
+  --bs-btn-border-color: var(--cp-primary);
+  --bs-btn-hover-bg: var(--cp-primary-hover);
+  --bs-btn-hover-border-color: var(--cp-primary-hover);
+  --bs-btn-active-bg: var(--cp-primary);
+  --bs-btn-active-border-color: var(--cp-primary);
+}
+
+.btn-success { --bs-btn-bg: var(--cp-primary); }
+.btn-outline-success { --bs-btn-color: var(--cp-primary-hover); }
 
 .btn-primary {
   --bs-btn-bg: var(--cp-primary);
@@ -38,7 +115,7 @@ body {
 }
 
 .btn-outline-primary {
-  --bs-btn-color: var(--cp-primary);
+  --bs-btn-color: var(--cp-primary-hover);
   --bs-btn-border-color: var(--cp-primary);
   --bs-btn-hover-bg: var(--cp-primary);
   --bs-btn-hover-border-color: var(--cp-primary);
@@ -50,7 +127,7 @@ body {
 .form-select:focus,
 .form-check-input:focus {
   border-color: var(--cp-primary);
-  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.2);
+  box-shadow: 0 0 0 0.2rem rgba(63, 119, 114, 0.25);
 }
 
 .form-check-input:checked {
@@ -66,9 +143,9 @@ body {
 
 /* Nota secundaria: visible, pero sin competir con el resultado */
 .cp-nota {
-  background-color: #eef2f3;
+  background-color: var(--cp-blanco);
   border: 1px solid var(--cp-borde);
-  color: #3f5259;
+  color: var(--cp-texto-suave);
   font-weight: 600;
 }
 
@@ -93,7 +170,17 @@ main {
 
 /* Barra de navegación superior */
 .cp-navbar {
-  background: linear-gradient(90deg, var(--cp-verde-azulado), var(--cp-azul-oscuro));
+  --bs-navbar-color: rgba(255, 255, 255, 0.88);
+  background-color: var(--color-nav);
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.cp-navbar .navbar-brand .bi {
+  color: var(--color-accent);
+}
+
+.cp-navbar :focus-visible {
+  outline-color: var(--color-accent);
 }
 
 .cp-navbar .navbar-brand {
@@ -108,14 +195,17 @@ main {
   border-radius: 0.5rem;
 }
 
-.cp-navbar .nav-link.active,
 .cp-navbar .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.cp-navbar .nav-link.active {
+  background-color: var(--color-secondary);
 }
 
 /* Portada principal */
 .cp-hero {
-  background: linear-gradient(135deg, var(--cp-verde-suave) 0%, var(--cp-azul-suave) 100%);
+  background: url("../iconos/huellas.svg"), linear-gradient(135deg, var(--color-bg-card) 0%, var(--cp-verde-suave) 100%);
   border: 1px solid var(--cp-borde);
   border-radius: 1.25rem;
   padding: 2rem 1.5rem;
@@ -123,10 +213,10 @@ main {
 
 /* Tarjetas generales */
 .cp-card {
-  background-color: var(--cp-blanco);
+  background-color: var(--color-bg-card);
   border: 1px solid var(--cp-borde);
   border-radius: 1rem;
-  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
+  box-shadow: 0 4px 14px rgba(20, 40, 75, 0.07);
 }
 
 /* Botones grandes y fáciles de tocar en pantalla táctil */
@@ -150,8 +240,8 @@ main {
 
 .btn-cp-primario:hover,
 .btn-cp-primario:focus {
-  background-color: #0b5c56;
-  border-color: #0b5c56;
+  background-color: var(--cp-primary-hover);
+  border-color: var(--cp-primary-hover);
   color: #ffffff;
 }
 
@@ -192,7 +282,7 @@ main {
   border: 1px solid var(--cp-borde);
   border-radius: 0.85rem;
   padding: 1rem;
-  background-color: #fbfdfd;
+  background-color: var(--cp-blanco);
 }
 
 .cp-opcion-radio {
@@ -213,7 +303,7 @@ main {
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background-color: #e5ecee;
+  background-color: var(--cp-verde-suave);
 }
 
 .cp-urgencia-nivel > .bi {
@@ -231,8 +321,8 @@ main {
 }
 
 .cp-urgencia-pronto .cp-urgencia-nivel {
-  background-color: #fbbf24;
-  color: #451a03;
+  background-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .cp-urgencia-ya .cp-urgencia-nivel {
@@ -278,6 +368,7 @@ main {
 
 /* Consultas del historial: la franja repite el color de la urgencia */
 .cp-consulta {
+  background-color: var(--cp-blanco);
   border: 1px solid var(--cp-borde);
   border-left: 6px solid #6c757d;
   border-radius: 0.75rem;
@@ -285,7 +376,7 @@ main {
 }
 
 .cp-consulta-casa { border-left-color: var(--cp-verde); }
-.cp-consulta-pronto { border-left-color: #ffc107; }
+.cp-consulta-pronto { border-left-color: var(--color-accent); }
 .cp-consulta-ya { border-left-color: #dc3545; }
 
 /* Tarjetas visuales de urgencia */
@@ -296,9 +387,9 @@ main {
 }
 
 .cp-urgencia-pronto {
-  background-color: #fef3c7;
-  border: 2px solid #b45309;
-  color: #78350f;
+  background-color: var(--cp-dorado-suave);
+  border: 2px solid var(--color-accent);
+  color: #4f3b06;
 }
 
 .cp-urgencia-ya {
@@ -321,18 +412,29 @@ main {
   padding: 1.25rem;
 }
 
+/* Mini-mapa de resultado.html y chat.html: altura fija para que la página no salte */
+.cp-mini-mapa {
+  height: 260px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 0.75rem;
+  background-color: var(--cp-verde-suave);
+  overflow: hidden;
+  isolation: isolate;
+}
+
 /* Aviso médico legal obligatorio */
 .cp-aviso-legal {
-  background-color: #e6f4f1;
-  border-left: 3px solid var(--cp-verde-azulado);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-accent);
+  border-left-width: 4px;
   color: var(--cp-texto);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   padding: 0.5rem 0.75rem;
   font-size: 0.85rem;
 }
 
 .cp-footer {
-  background-color: var(--cp-blanco);
+  background-color: var(--color-bg-card);
   border-top: 1px solid var(--cp-borde);
   color: var(--cp-texto-suave);
   font-size: 0.9rem;
@@ -340,7 +442,7 @@ main {
 
 /* Foco visible accesible */
 :focus-visible {
-  outline: 3px solid var(--cp-azul);
+  outline: 3px solid var(--color-nav);
   outline-offset: 2px;
 }
 
@@ -382,14 +484,81 @@ main {
   font-size: 2rem;
 }
 
-.cp-estado p {
-  margin: 0;
+/* Ilustraciones: son decorativas, el texto del estado dice lo mismo */
+.cp-estado > .bi-inbox::before {
+  content: "";
+  display: block;
+  width: 112px;
+  aspect-ratio: 1;
+  background: url("../iconos/historial-vacio.svg") center / contain no-repeat;
 }
 
-.cp-icono-seccion {
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--cp-verde-azulado);
+#lista-veterinarias .bi-inbox::before {
+  background-image: url("../iconos/clinica.svg");
+}
+
+#estado-historial .bi-inbox::before,
+#lista-consultas .bi-inbox::before {
+  width: min(260px, 60vw);
+  aspect-ratio: 960 / 688;
+  background-image: url("../iconos/mascotas/duo.webp");
+}
+
+.alert.cp-no-concluyente[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alert.cp-no-concluyente[role="status"]:not(:has(> *))::before {
+  content: "";
+  flex: 0 0 72px;
+  height: 72px;
+  margin: 0;
+  background: url("../iconos/no-concluyente.svg") center / contain no-repeat;
+}
+
+.cp-mascota {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.cp-mascota-hero {
+  width: 460px;
+}
+
+.cp-acceso {
+  overflow: hidden;
+}
+
+.cp-acceso-lateral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: url("../iconos/huellas.svg"), var(--cp-verde-suave);
+}
+
+.cp-acceso-lateral .cp-mascota {
+  width: 110px;
+}
+
+@media (min-width: 768px) {
+  .cp-acceso { display: grid; grid-template-columns: 5fr 7fr; }
+  .cp-acceso-lateral .cp-mascota { width: 260px; }
+}
+
+/* js/app.js cambia las clases de la barra según el valor */
+#barra-confianza {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text) !important;
+}
+
+.cp-estado p {
+  margin: 0;
 }
 
 .cp-foto-mascota {
@@ -418,6 +587,8 @@ main {
 @media (max-width: 575.98px) {
   .cp-card.p-4 { padding: 1.1rem !important; }
   .cp-hero { padding: 1.5rem 1.1rem; }
+  .cp-mini-mapa { height: 220px; }
+  .cp-mascota-hero { width: 240px; }
   .cp-urgencia-nivel { padding: 1.1rem; }
   .cp-urgencia-nivel > .bi { font-size: 2.25rem; }
   .cp-urgencia-datos { padding: 1rem 1.1rem 0; }

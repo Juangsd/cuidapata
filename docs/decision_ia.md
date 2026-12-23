@@ -2,6 +2,13 @@
 
 **Fecha:** diciembre de 2026 · **Estado:** aplicada en la fase 2
 
+> **Actualización (22/12/2026): Groq sustituye a Gemini** como proveedor de fotos, con `qwen/qwen3.8-27b`. Gemini queda de respaldo si solo existe su clave. La arquitectura, la precedencia de la urgencia y la medición pendiente son iguales para ambos; el script de medición usa el proveedor configurado.
+>
+> - **Modelo:** se había pedido `qwen/qwen3.6-27b`, pero [Groq lo retiró el 14/09/2026](https://console.groq.com/docs/deprecations).
+> - **Formato:** Groq documenta el modo JSON con imágenes, no el esquema estricto. Por eso el backend valida toda la respuesta.
+> - **Datos:** según [su documentación](https://console.groq.com/docs/your-data), no guarda las entradas por defecto; puede conservarlas hasta 30 días por fallos o abusos. Su contrato no permite usarlas para entrenar.
+> - **Condiciones, sin resolver: también bloquean la publicación.** El [contrato de Groq](https://console.groq.com/docs/legal/services-agreement) dice que el servicio no es para consumo, exige 18 años y desaconseja usarlo para consejo médico. No menciona el caso veterinario. Si pueden acceder menores, el responsable es quien publica la app.
+
 ## El modelo propio
 
 - **Técnica:** transfer learning con MobileNet v2 (TensorFlow.js) y un clasificador de 6 clases.

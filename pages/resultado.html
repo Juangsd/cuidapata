@@ -10,7 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilos.css">
   <link rel="manifest" href="../manifest.json">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#14284B">
   <link rel="icon" href="../iconos/icono-192.png">
   <link rel="apple-touch-icon" href="../iconos/icono-192.png">
 </head>
@@ -44,7 +44,7 @@
 
     <!-- Estado vacío: aún no hay evaluación guardada en la sesión; oculta los bloques .cp-con-resultado -->
     <div id="aviso-sin-resultado" class="cp-card cp-estado d-none mb-4">
-      <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>
+      <img src="../iconos/historial-vacio.svg" class="cp-ilustracion" width="112" height="112" alt="" loading="lazy">
       <p>Aún no has completado una evaluación. Carga una foto y responde las 4 preguntas.</p>
       <a href="analizar.html" class="btn btn-cp-primario">Analizar herida</a>
       <a href="veterinarias.html" class="btn btn-outline-secondary">Ver veterinarias cercanas</a>
@@ -121,6 +121,19 @@
       <div id="tarjeta-clinica-cercana"></div>
     </section>
 
+    <!-- Mini-mapa (js/mini_mapa.js): se abre solo si conviene ir al veterinario -->
+    <section id="bloque-mini-mapa" data-abrir-si-urgente class="cp-card cp-con-resultado p-4 mb-4">
+      <button type="button" id="btn-mini-mapa" class="btn btn-cp-secundario cp-btn-grande w-100" aria-expanded="false" aria-controls="panel-mini-mapa">
+        <i class="bi bi-map" aria-hidden="true"></i> <span id="texto-btn-mini-mapa">Ver clínicas cercanas</span>
+      </button>
+      <div id="panel-mini-mapa" class="d-none mt-3">
+        <p class="small mb-2"><span class="badge text-bg-warning">Demo</span> Mapa de referencia. Clínicas de demostración; verifica dirección y teléfono.</p>
+        <div id="mini-mapa-clinicas" class="cp-mini-mapa" role="region" aria-label="Mapa de clínicas veterinarias cercanas"></div>
+        <p id="origen-mini-mapa" class="small text-muted mt-2 mb-1" role="status"></p>
+        <a class="small" href="https://www.google.com/maps/search/?api=1&query=veterinaria" target="_blank" rel="noopener noreferrer">Buscar veterinarias reales en Google Maps (otra pestaña)</a>
+      </div>
+    </section>
+
     <!-- Selector de mascota con sesión, o aviso de modo invitado (js/comun.js) -->
     <div id="bloque-mascota" class="mb-4"></div>
 
@@ -154,6 +167,7 @@
   <script src="../js/sistema_experto.js"></script>
   <script src="../js/geolocalizacion.js"></script>
   <script src="../js/busqueda.js"></script>
+  <script src="../js/mini_mapa.js"></script>
   <script src="../js/app.js"></script>
   <script src="../js/servicio_ia.js"></script>
   <script src="../js/comun.js"></script>

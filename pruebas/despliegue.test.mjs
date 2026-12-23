@@ -22,7 +22,7 @@ async function arrancar() {
     cwd: raiz,
     stdio: ["ignore", "pipe", "ignore"],
     env: {
-      ...resto, NODE_ENV: "production", PORT: puerto, TRUST_PROXY: "1", PROXY_CONFIRMADO: "1", OPENAI_API_KEY: "", GEMINI_API_KEY: "",
+      ...resto, NODE_ENV: "production", PORT: puerto, TRUST_PROXY: "1", PROXY_CONFIRMADO: "1", OPENAI_API_KEY: "", GROQ_API_KEY: "", GEMINI_API_KEY: "",
       RUTA_BD: path.join(datos, "cuidapata.db"), RUTA_FOTOS: path.join(datos, "uploads")
     }
   });

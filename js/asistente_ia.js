@@ -169,6 +169,7 @@
     `;
 
     elementos.listaMensajes.appendChild(burbuja);
+    if (m.rol === "asistente") global.CuidaPataMiniMapa?.ofrecer(m.texto);
   }
 
   function renderizarHistorial() {

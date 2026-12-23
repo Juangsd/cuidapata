@@ -17,19 +17,19 @@
 - **Etapa 7 (Pruebas — 5 casos obligatorios + tests expertos):** Completada.
 - **Etapa 8 (Asistente IA conversacional — LLM vía backend seguro):** Completada.
 - **Fase 1 (cuentas con roles, historial, interfaz común y PWA):** Completada.
-- **Fase 2 (análisis de fotos con Gemini, baja de cuenta y validación de consultas):** Completada; falta medirla con una clave real (`node pruebas/medir_gemini.mjs`, ver `docs/decision_ia.md`).
+- **Fase 2 (análisis de fotos con IA externa, baja de cuenta y validación de consultas):** Completada; falta medirla con una clave real (`node pruebas/medir_gemini.mjs`, ver `docs/decision_ia.md`).
 - **Etapa 9 (Publicación en GitHub Pages):** Pendiente (solo frontend estático).
 
 ---
 
 ## Arquitectura general
 
-CuidaPata funciona en el navegador (celular, tablet o computadora) con un backend ligero. **La foto de la herida se envía a Google Gemini solo si el usuario lo acepta**, y CuidaPata no la guarda:
+CuidaPata funciona en el navegador (celular, tablet o computadora) con un backend ligero. **La foto de la herida se envía a Groq (o a Google Gemini, si solo está su clave) solo si el usuario lo acepta**, y CuidaPata no la guarda:
 
 | Componente | Ubicación | Tecnología |
 |------------|-----------|------------|
 | Presentación | `pages/*.html`, `css/estilos.css` | HTML5 + CSS3 + Bootstrap 5 |
-| Módulo 1 — Análisis de imagen | `js/calidad_imagen.js`, `js/vision.js`, `backend/vision.js` | Gemini vía backend proxy |
+| Módulo 1 — Análisis de imagen | `js/calidad_imagen.js`, `js/vision.js`, `backend/vision.js` | Groq (Qwen) vía backend proxy; Gemini de respaldo |
 | Módulo 2 — Sistema Experto | `js/sistema_experto.js` + `data/reglas.json` | JavaScript puro (IF/ELSE) |
 | Módulo 3 — Búsqueda | `js/busqueda.js`, `js/geolocalizacion.js` + `data/veterinarias.json` | Haversine + Geolocation API |
 | **Etapa 8 — Asistente IA** | `js/asistente_ia.js`, `js/servicio_ia.js`, `pages/chat.html`, `css/chat.css`, `backend/` | LLM (OpenAI/Gemini) vía **backend proxy** |
@@ -48,7 +48,8 @@ CuidaPata/
 ├── .nojekyll
 ├── index.html
 ├── README.md
-├── manifest.json, sw.js, offline.html, iconos/   # PWA
+├── manifest.json, sw.js, offline.html            # PWA
+├── iconos/               # Iconos de la app, ilustraciones SVG y mascotas/ (WebP con transparencia)
 ├── pages/
 │   ├── analizar.html      # Paso 1: Foto + Paso 2: 4 preguntas
 │   ├── resultado.html     # Urgencia + reglas + veterinaria cercana
@@ -67,6 +68,7 @@ CuidaPata/
 │   ├── sistema_experto.js # Módulo 2: Reglas + evaluación urgencia
 │   ├── busqueda.js        # Módulo 3: Haversine + ordenamiento
 │   ├── geolocalizacion.js # Módulo 3: GPS + fallback zonas
+│   ├── mini_mapa.js       # Mini-mapa plegable en resultado y chat
 │   ├── pruebas.js         # Etapa 7: 5 casos + 7 tests expertos
 │   ├── servicio_ia.js     # 🆕 Cliente HTTP → backend LLM
 │   ├── asistente_ia.js    # Lógica chat + historial + contexto
@@ -79,11 +81,11 @@ CuidaPata/
 │   └── casos_prueba.json  # CP1–CP5 + EXP1–EXP7
 ├── models/
 │   └── modelo/            # ANEXO: modelo propio entrenado
-├── docs/decision_ia.md    # Por qué se cambió el modelo propio por Gemini
+├── docs/decision_ia.md    # Por qué se cambió el modelo propio por una IA externa
 └── backend/               # 🆕 Proxy seguro para LLM
     ├── package.json
     ├── server.js
-    ├── vision.js          # Análisis de fotos con Gemini
+    ├── vision.js          # Análisis de fotos con Groq (respaldo: Gemini)
     ├── db.js, usuarios.js, administrar.mjs   # Cuentas, mascotas e historial
     ├── .env.example
     └── README.md
@@ -118,7 +120,7 @@ El análisis de fotos y el chat **requieren** el backend corriendo en paralelo p
 cd backend
 npm install                 # Solo la primera vez
 cp .env.example .env        # Crear configuración
-# Editar .env y poner GEMINI_API_KEY (fotos) y OPENAI_API_KEY (chat)
+# Editar .env y poner GROQ_API_KEY (fotos) y OPENAI_API_KEY (chat)
 npm run dev                 # Con --watch para desarrollo
 # → http://localhost:3001
 ```
@@ -126,7 +128,7 @@ npm run dev                 # Con --watch para desarrollo
 **Verificar backend:**
 ```bash
 curl http://localhost:3001/api/health
-# {"ok":true,"imagen":true,...}  ("ok" es false si falta OPENAI_API_KEY; "imagen", si falta GEMINI_API_KEY)
+# {"ok":true,"imagen":true,...}  ("ok" es false si falta OPENAI_API_KEY; "imagen", si faltan GROQ_API_KEY y GEMINI_API_KEY)
 ```
 
 ### 3. Probar el flujo completo
@@ -245,7 +247,7 @@ Botón **🧪 PROBAR SISTEMA** en `index.html` ejecuta:
 
 Un solo servicio sirve la web y la API, con SQLite y las fotos en un volumen. Usa `Dockerfile` y `railway.json`.
 
-> **Antes de abrirlo al público:** `docs/decision_ia.md` tiene pendientes las condiciones de Google sobre consejo médico y menores. Mientras no se resuelvan, puedes publicar **sin `GEMINI_API_KEY`**: todo funciona menos el análisis de fotos, que se muestra como no disponible.
+> **Antes de abrirlo al público:** `docs/decision_ia.md` tiene pendientes las condiciones de Groq y Google sobre consejo médico y menores. Mientras no se resuelvan, puedes publicar **sin `GROQ_API_KEY` ni `GEMINI_API_KEY`**: todo funciona menos el análisis de fotos, que se muestra como no disponible.
 
 1. **Repositorio.** Sube a GitHub el contenido de `cuidapata-main/` de forma que `Dockerfile` y `railway.json` queden en la raíz. Si no, indica la carpeta en *Settings → Root Directory* y la ruta de `railway.json`. Comprueba antes con `git status` que no aparece ningún `.env`.
 2. **Proyecto.** En Railway: *New Project → Deploy from GitHub repo*.
@@ -259,7 +261,9 @@ Un solo servicio sirve la web y la API, con SQLite y las fotos en un volumen. Us
    | `RUTA_FOTOS` | `/data/uploads` |
    | `TRUST_PROXY` | `1` |
    | `PROXY_CONFIRMADO` | `1` |
-   | `GEMINI_API_KEY` | Tu clave, de un proyecto con facturación (análisis de fotos) |
+   | `GROQ_API_KEY` | Tu clave (análisis de fotos) |
+   | `GROQ_MODEL` | Opcional; por defecto `qwen/qwen3.8-27b` |
+   | `GEMINI_API_KEY` | Opcional; solo se usa si falta `GROQ_API_KEY`. De un proyecto con facturación |
    | `OPENAI_API_KEY` | Tu clave (chat) |
 
    - `PORT` lo pone Railway: no lo definas.
@@ -267,8 +271,8 @@ Un solo servicio sirve la web y la API, con SQLite y las fotos en un volumen. Us
    - `SESSION_SECRET` **no se usa**. Las sesiones no van firmadas: cada una es un código aleatorio de 256 bits, y la base solo guarda su hash.
    - `ORIGENES_PERMITIDOS` no hace falta: el propio dominio se acepta solo.
 5. **Dominio.** *Settings → Networking → Generate Domain*.
-6. **Comprobar.** Abre `https://tu-dominio/api/health`: `ok` es `true` si está la clave de OpenAI, e `imagen` si está la de Gemini.
-7. **Persistencia.** Registra una cuenta y una mascota con foto, y analiza una foto si configuraste Gemini. Reinicia el servicio (*Deployments → Restart*) y **vuelve a desplegar** (*Redeploy*). La cuenta, la foto de la mascota y el historial deben seguir. La foto de la herida no se guarda nunca.
+6. **Comprobar.** Abre `https://tu-dominio/api/health`: `ok` es `true` si está la clave de OpenAI, e `imagen` si está la de Groq o la de Gemini.
+7. **Persistencia.** Registra una cuenta y una mascota con foto, y analiza una foto si configuraste Groq. Reinicia el servicio (*Deployments → Restart*) y **vuelve a desplegar** (*Redeploy*). La cuenta, la foto de la mascota y el historial deben seguir. La foto de la herida no se guarda nunca.
 8. **Límite por IP.** Desde una red, recarga el inicio de sesión fallido más de 20 veces en un minuto hasta ver "Demasiadas consultas". Desde **otra red**, inicia sesión enseguida: debe funcionar. Si también falla, todos comparten límite porque `TRUST_PROXY` no recibe la IP real.
 9. **Roles.** Con la CLI de Railway, abre una consola en el servicio (`railway ssh`) y ejecuta `node backend/administrar.mjs rol <correo> admin`.
 
@@ -298,7 +302,7 @@ Solo el **frontend estático** se publica en GitHub Pages. El **backend no** (re
 ## Créditos y licencia
 
 - Proyecto académico: UNA Puno — Inteligencia Artificial 2026-II
-- Google Gemini, OpenAI API, Bootstrap 5, Leaflet; TensorFlow.js en el anexo
+- Groq, Google Gemini, OpenAI API, Bootstrap 5, Leaflet; TensorFlow.js en el anexo
 - Datos de veterinarias: **demostrativos** (reemplazar con datos reales verificados)
 - Reglas clínicas: **pendientes de validación veterinaria**
 
